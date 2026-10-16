@@ -1,1 +1,360 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3e9d7">
+<title>The Vintage Post Office — Letters, sealed with love</title>
+<meta name="description" content="A little vintage post office for letters worth keeping. Write, decorate, and send a letter to someone dear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f3e9d7;
+  --cream:#fffaf0;
+  --wine:#743b40;
+  --sage:#66745a;
+  --ink:#302720;
+  --rose:#d7b8a3;
+  --line:#d8c7ad;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.top-note{background:var(--wine);color:#fff5e8;text-align:center;padding:9px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+header{max-width:1100px;margin:auto;padding:24px 22px 18px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-stamp{width:49px;height:49px;border:1px solid var(--wine);outline:1px solid var(--wine);outline-offset:3px;display:grid;place-items:center;color:var(--wine);font-size:24px;transform:rotate(-4deg)}
+.brand-name{font-family:var(--serif);font-size:clamp(21px,5vw,32px);font-weight:600;line-height:1}
+.brand-sub{font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:6px;color:#806e5b}
+.menu-button{border:1px solid var(--line);background:transparent;padding:10px 12px;color:var(--wine);font-size:11px;letter-spacing:1px}
+nav{display:flex;gap:22px;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-top:22px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:10px;text-transform:uppercase;letter-spacing:1.5px}
+nav a:hover{color:var(--wine)}
+main{max-width:1100px;margin:auto;padding:0 22px}
+.hero{padding:52px 0 58px;display:grid;grid-template-columns:1.08fr .92fr;gap:35px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--wine)}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(48px,7.5vw,84px);line-height:.91;letter-spacing:-2px;margin:18px 0}
+h1 em{color:var(--wine);font-weight:400}
+.hero-copy{max-width:420px;color:#726352;font-family:var(--serif);font-size:20px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.primary,.secondary{padding:13px 19px;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--wine)}
+.primary{background:var(--wine);color:#fff8ec}
+.primary:hover{background:#572a2f}
+.secondary{background:transparent;color:var(--wine)}
+.secondary:hover{background:#ead9c4}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative;background:#e7d8c1;border:1px solid #d3bea0;padding:25px;overflow:hidden}
+.hero-art:before{content:"";position:absolute;inset:9px;border:1px solid #c6ae8e;pointer-events:none}
+.postcard{width:min(100%,310px);aspect-ratio: .84;background:#fff9ec;border:1px solid #c8b594;box-shadow:5px 7px 0 #d1bea2;padding:19px;transform:rotate(3deg);position:relative}
+.postcard-inner{height:100%;border:1px solid #dfcdb1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.postmark{position:absolute;right:15px;top:15px;width:54px;height:54px;border:1px solid var(--wine);border-radius:50%;color:var(--wine);display:grid;place-items:center;font-family:var(--serif);font-size:10px;transform:rotate(10deg)}
+.postcard-flower{font-size:42px;margin-bottom:9px}
+.postcard-title{font-family:var(--serif);font-size:36px;line-height:1.05;color:var(--wine)}
+.postcard-small{font-size:8px;letter-spacing:2px;margin-top:15px}
+.postcard-lines{width:100%;margin-top:18px}
+.postcard-lines i{display:block;border-bottom:1px solid #e1d2ba;margin-top:12px}
+.section{padding:40px 0 50px;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section-head h2,.editor-title{font-family:var(--serif);font-size:42px;font-weight:500;line-height:1;margin:9px 0 0}
+.small-note{font-family:var(--serif);font-size:17px;color:#806e5b}
+.collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.collection{border:1px solid var(--line);padding:10px;background:#f8efdf}
+.collection-art{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
+.collection:nth-child(1) .collection-art{background:#e5d1b2}
+.collection:nth-child(2) .collection-art{background:#ead6d3}
+.collection:nth-child(3) .collection-art{background:#dce0d0}
+.mini-envelope{width:130px;height:86px;position:relative;background:#fff5e4;box-shadow:2px 5px 12px #58462a20;display:grid;place-items:center}
+.mini-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d5bda0 50%,transparent 50.8%),linear-gradient(35deg,transparent 49.5%,#d5bda0 50%,transparent 50.8%)}
+.mini-seal{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#f7e8cf;display:grid;place-items:center;font-size:14px;box-shadow:0 1px 4px #0002}
+.collection:nth-child(2) .mini-envelope{background:#fff3f2}
+.collection:nth-child(2) .mini-seal{background:#b96f83}
+.collection:nth-child(3) .mini-envelope{background:#f0f1e4}
+.collection:nth-child(3) .mini-seal{background:var(--sage)}
+.collection h3{font-family:var(--serif);font-size:24px;font-weight:500;margin:14px 0 5px}
+.collection p{color:#806e5b;font-size:11px;line-height:1.6;margin-bottom:13px}
+.text-button{background:none;border:0;border-bottom:1px solid var(--wine);padding:0 0 4px;color:var(--wine);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.editor-section{scroll-margin-top:20px}
+.editor-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.editor-panel{border:1px solid var(--line);background:#f8efdf;padding:19px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;color:#705a47}
+.field input,.field textarea,.field select{width:100%;padding:11px;background:#fffaf1;border:1px solid #d9c6a8;border-radius:0;color:var(--ink);outline-color:var(--wine)}
+.field textarea{min-height:130px;resize:vertical;line-height:1.7}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--wine)}
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview-wrap{background:#e6d7c0;padding:18px;border:1px solid #d3bea0}
+.preview-label{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#806e5b;margin-bottom:12px}
+.letter-preview{background:#fffaf0;padding:23px 19px;min-height:370px;box-shadow:2px 4px 10px #4d352017;position:relative;overflow-wrap:anywhere}
+.letter-preview:before{content:"";position:absolute;inset:8px;border:1px solid #e5d4b7;pointer-events:none}
+.letter-preview>*{position:relative}
+.preview-top{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--wine);text-align:center;margin-bottom:24px}
+.preview-heading{font-family:var(--serif);font-size:30px;text-align:center;margin-bottom:20px;color:var(--wine)}
+.preview-body{white-space:pre-wrap;font-family:var(--serif);font-size:17px;line-height:1.75;min-height:110px}
+.preview-footer{margin-top:25px;text-align:right;font-family:var(--serif);font-style:italic;font-size:19px}
+.preview-seal{text-align:center;font-size:29px;margin-top:18px}
+.font-classic .preview-body{font-family:var(--serif)}
+.font-typewriter .preview-body{font-family:"Special Elite",monospace;font-size:14px}
+.font-minimal .preview-body{font-family:var(--sans);font-size:13px;line-height:1.9}
+.font-handwritten .preview-body{font-family:"Cormorant Garamond",cursive;font-style:italic;font-size:21px}
+.font-aesthetic .preview-body{font-family:var(--serif);font-size:19px;letter-spacing:.3px}
+.paper-white{background:#fff!important}
+.paper-pink{background:#fff0f1!important}
+.paper-lavender{background:#f1eafa!important}
+.paper-sage{background:#eef0e4!important}
+.paper-vintage{background:#fffaf0!important}
+.seal-options{display:flex;gap:9px;flex-wrap:wrap}
+.seal-choice{border:1px solid var(--line);background:#fffaf0;padding:9px 10px;font-size:11px;color:var(--ink)}
+.seal-choice.active{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine);color:var(--wine)}
+.color-dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:middle;margin-right:5px;border:1px solid #0002}
+.preview-wax{color:#743b40}
+.preview-wax.gold{color:#aa843e}
+.preview-wax.pink{color:#bd7d91}
+.preview-wax.sage{color:#66745a}
+.preview-wax.lavender{color:#8a76a6}
+.notice{font-size:11px;color:#806e5b;line-height:1.7;margin-top:13px}
+footer{background:#302720;color:#f3e9d7;padding:35px 22px;text-align:center;margin-top:20px}
+.footer-brand{font-family:var(--serif);font-size:30px}
+footer p{font-size:10px;color:#d0bda5;letter-spacing:.5px;margin:9px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 17px;font-size:12px;z-index:10;max-width:90%;display:none}
+@media(max-width:700px){
+ header{padding:20px 17px 14px}
+ main{padding:0 17px}
+ .hero{grid-template-columns:1fr;gap:25px;padding:40px 0}
+ .hero-art{min-height:290px}
+ h1{font-size:61px}
+ .hero-copy{font-size:19px}
+ .collections{grid-template-columns:1fr;gap:13px}
+ .collection{display:grid;grid-template-columns:115px 1fr;gap:0 13px;align-items:center;padding:9px}
+ .collection-art{height:125px;grid-row:span 3}
+ .mini-envelope{width:88px;height:60px}
+ .mini-seal{width:23px;height:23px;font-size:11px}
+ .collection h3{font-size:22px;margin:6px 0 3px}
+ .collection p{margin:0 0 7px}
+ .section-head h2,.editor-title{font-size:36px}
+ .section-head{align-items:start;flex-direction:column}
+ .editor-layout{grid-template-columns:1fr}
+ .editor-panel{padding:14px}
+ .preview-wrap{padding:12px}
+ .letter-preview{min-height:320px}
+ nav{gap:14px}
+ nav a{font-size:9px}
+ .brand-sub{font-size:8px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top-note">✉ A little place for letters worth keeping ✉</div>
+<header>
+  <div class="brand-row">
+    <div class="brand">
+      <div class="brand-stamp" aria-hidden="true">✳</div>
+      <div>
+        <div class="brand-name">The Vintage<br>Post Office</div>
+        <div class="brand-sub">Letters, sealed with love</div>
+      </div>
+    </div>
+    <button class="menu-button" onclick="document.getElementById('write').scrollIntoView({behavior:'smooth'})">WRITE A LETTER ↗</button>
+  </div>
+  <nav aria-label="Main navigation">
+    <a href="#home">The beginning</a>
+    <a href="#collections">Stationery</a>
+    <a href="#write">Write a letter</a>
+    <a href="#about">Our little post office</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A note from the postmaster</div>
+    <h1>Some things<br>are best said<br><em>in a letter.</em></h1>
+    <p class="hero-copy">For the words you've been meaning to say, the people you hold dear, and the little things that deserve to be remembered.</p>
+    <div class="actions">
+      <button class="primary" onclick="document.getElementById('write').scrollIntoView({behavior:'smooth'})">✉ Write your letter</button>
+      <button class="secondary" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">Browse stationery</button>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Vintage postcard illustration">
+    <div class="postcard">
+      <div class="postmark">POST<br>WITH<br>LOVE</div>
+      <div class="postcard-inner">
+        <div class="postcard-flower">❦</div>
+        <div class="postcard-title">To someone<br>dear.</div>
+        <div class="postcard-small">A LETTER FROM THE HEART</div>
+        <div class="postcard-lines"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="collections">
+  <div class="section-head">
+    <div><div class="eyebrow">Choose your correspondence</div><h2>The stationery room</h2></div>
+    <div class="small-note">Every letter has its own character.</div>
+  </div>
+  <div class="collections">
+    <article class="collection">
+      <div class="collection-art"><div class="mini-envelope"><div class="mini-seal">♥</div></div></div>
+      <h3>The Old-Fashioned</h3>
+      <p>Aged paper, old ink, and a little romance from another time.</p>
+      <button class="text-button" onclick="choosePaper('vintage')">Choose vintage ↗</button>
+    </article>
+    <article class="collection">
+      <div class="collection-art"><div class="mini-envelope"><div class="mini-seal">✿</div></div></div>
+      <h3>The Love Note</h3>
+      <p>Blush tones and soft details for the words you want to keep close.</p>
+      <button class="text-button" onclick="choosePaper('pink')">Choose blush ↗</button>
+    </article>
+    <article class="collection">
+      <div class="collection-art"><div class="mini-envelope"><div class="mini-seal">❀</div></div></div>
+      <h3>The Garden Post</h3>
+      <p>Botanical greens and gentle colors for a thoughtful little letter.</p>
+      <button class="text-button" onclick="choosePaper('sage')">Choose garden ↗</button>
+    </article>
+  </div>
+</section>
+
+<section class="section editor-section" id="write">
+  <div class="section-head">
+    <div><div class="eyebrow">Your words, your way</div><h2>Write a little something.</h2></div>
+    <div class="small-note">Made by you, for someone special.</div>
+  </div>
+  <div class="editor-layout">
+    <div class="editor-panel">
+      <div class="field">
+        <label for="recipient">To someone called</label>
+        <input id="recipient" maxlength="80" placeholder="My dearest, my best friend..." oninput="updatePreview()">
+      </div>
+      <div class="field">
+        <label for="heading">Letter title</label>
+        <input id="heading" maxlength="100" placeholder="A little note for you" oninput="updatePreview()">
+      </div>
+      <div class="field">
+        <label for="message">Your letter</label>
+        <textarea id="message" maxlength="10000" placeholder="Dear you,
+
+I've been meaning to tell you..." oninput="updatePreview()"></textarea>
+      </div>
+      <div class="field">
+        <label for="sender">Signed with love,</label>
+        <input id="sender" maxlength="80" placeholder="Your name or a little nickname" oninput="updatePreview()">
+      </div>
+      <div class="two-fields">
+        <div class="field">
+          <label for="paper">Paper style</label>
+          <select id="paper" onchange="updatePreview()">
+            <option value="vintage">Vintage parchment</option>
+            <option value="white">Plain white</option>
+            <option value="pink">Pastel blush</option>
+            <option value="lavender">Soft lavender</option>
+            <option value="sage">Botanical sage</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="font">Letter font</label>
+          <select id="font" onchange="updatePreview()">
+            <option value="classic">Classic serif</option>
+            <option value="aesthetic">Aesthetic</option>
+            <option value="minimal">Minimalist</option>
+            <option value="handwritten">Handwritten style</option>
+            <option value="typewriter">Typewriter</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Seal style</label>
+        <div class="seal-options" id="sealOptions">
+          <button type="button" class="seal-choice active" data-seal="wax" onclick="chooseSeal(this)">♥ Wax seal</button>
+          <button type="button" class="seal-choice" data-seal="flower" onclick="chooseSeal(this)">✿ Flower</button>
+          <button type="button" class="seal-choice" data-seal="kiss" onclick="chooseSeal(this)">💋 Kissmark</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sealColor">Seal color</label>
+        <select id="sealColor" onchange="updatePreview()">
+          <option value="wine">Burgundy</option>
+          <option value="gold">Antique gold</option>
+          <option value="pink">Rose pink</option>
+          <option value="sage">Sage green</option>
+          <option value="lavender">Lavender</option>
+        </select>
+      </div>
+      <button class="primary" style="width:100%" onclick="showNotice()">Preview my letter ✉</button>
+      <p class="notice">This is a design preview only. Your words stay in this browser page for now. Saving and sharing will be added after we configure secure storage.</p>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label">A preview of your letter</div>
+      <div class="letter-preview font-classic paper-vintage" id="letterPreview">
+        <div class="preview-top">✦ The Vintage Post Office ✦</div>
+        <div class="preview-heading" id="previewHeading">A little note for you</div>
+        <div id="previewRecipient" style="font-family:var(--serif);font-size:19px;margin-bottom:13px">Dear someone special,</div>
+        <div class="preview-body" id="previewBody">Your words will find their place here.
+
+Take your time. A letter is a little piece of you, sent to someone who matters.</div>
+        <div class="preview-footer" id="previewSender">With love, always.</div>
+        <div class="preview-seal preview-wax" id="previewSeal">♥</div>
+      </div>
+      <p class="notice">Your selected paper, font, and seal appear in this preview. The envelope and opening animation will be added in the next stage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="eyebrow">A note from us</div>
+  <h2 style="font-family:var(--serif);font-weight:500;font-size:36px">The world could use a few more letters.</h2>
+  <p class="hero-copy" style="font-size:18px;max-width:650px">A place for the things that feel too important for a passing message. We're making a little post office where thoughtful words can take their time.</p>
+</section>
+</main>
+
+<footer>
+  <div class="footer-brand">The Vintage Post Office</div>
+  <p>Letters, sealed with love. · A little work in progress.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let selectedSeal = "wax";
+const sealSymbols = {wax:"♥",flower:"✿",kiss:"💋"};
+function updatePreview(){
+  const get = id => document.getElementById(id);
+  get("previewHeading").textContent = get("heading").value.trim() || "A little note for you";
+  get("previewRecipient").textContent = "Dear " + (get("recipient").value.trim() || "someone special") + ",";
+  get("previewBody").textContent = get("message").value || "Your words will find their place here.\n\nTake your time. A letter is a little piece of you, sent to someone who matters.";
+  get("previewSender").textContent = get("sender").value.trim() ? "With love, " + get("sender").value.trim() + "." : "With love, always.";
+  const preview = get("letterPreview");
+  preview.className = "letter-preview font-" + get("font").value + " paper-" + get("paper").value;
+  get("previewSeal").textContent = sealSymbols[selectedSeal];
+  get("previewSeal").className = "preview-seal preview-wax " + get("sealColor").value;
+}
+function choosePaper(paper){
+  document.getElementById("paper").value = paper;
+  updatePreview();
+  document.getElementById("write").scrollIntoView({behavior:"smooth"});
+}
+function chooseSeal(button){
+  selectedSeal = button.dataset.seal;
+  document.querySelectorAll(".seal-choice").forEach(b=>b.classList.toggle("active",b===button));
+  updatePreview();
+}
+function showNotice(){
+  updatePreview();
+  const toast = document.getElementById("toast");
+  toast.textContent = "Lovely! Your preview is ready. Saving and sharing will be added in the next stage.";
+  toast.style.display = "block";
+  window.setTimeout(()=>{toast.style.display="none"},3500);
+}
+updatePreview();
+</script>
+</body>
+</html>
+
