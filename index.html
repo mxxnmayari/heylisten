@@ -1,400 +1,920 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f0e7">
-<title>The Vintage Post Office</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f0e7;--paper:#fffaf1;--ink:#342820;--wine:#713840;--muted:#897766;--line:#e0d3c0;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px var(--sans)}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
-.top{padding:10px;text-align:center;background:var(--wine);color:#fff8ed;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-header{max-width:900px;margin:auto;padding:23px 20px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.logo{font:600 25px/.85 var(--serif);color:var(--wine)}
-.logo small{display:block;font:9px var(--sans);letter-spacing:2px;text-transform:uppercase;margin-top:9px;color:var(--muted)}
-.step-count{font-size:9px;color:var(--muted);letter-spacing:1px;text-align:right}
-main{max-width:900px;margin:auto;padding:0 20px 50px}
-.screen{display:none;padding:35px 0 20px;animation:appear .35s ease}
-.screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-h1,h2,h3,p{margin-top:0}
-h1{font:500 clamp(49px,10vw,82px)/.9 var(--serif);letter-spacing:-2px;margin:22px 0}
-h1 em{color:var(--wine);font-weight:400}
-h2{font:500 clamp(34px,7vw,46px)/1 var(--serif);margin:12px 0}
-.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--wine)}
-.intro{text-align:center;max-width:570px;margin:auto;padding:24px 0}
-.intro p,.subcopy,.section-intro p{font:19px/1.55 var(--serif);color:var(--muted)}
-.stamp{width:155px;height:155px;border:1px solid #c9b59a;outline:1px solid #c9b59a;outline-offset:5px;margin:26px auto 33px;display:grid;place-items:center;background:radial-gradient(ellipse,#fffaf3,#e8d8c2)}
-.stamp span{font:85px var(--serif);color:var(--wine);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-5px) rotate(-4deg)}}
-.btn{border:1px solid var(--wine);background:var(--wine);color:#fff8ed;padding:14px 18px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
-.btn:hover{background:#51272d}
-.btn.secondary{background:transparent;color:var(--wine)}
-.btn.secondary:hover{background:#eee2d2}
-.back{border:0;background:transparent;color:var(--muted);font-size:11px;padding:10px 0;margin-bottom:18px}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.section-intro{margin-bottom:25px}
-.section-intro p{margin-bottom:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{border:1px solid var(--line);background:#fbf6ee;padding:10px;text-align:left;color:var(--ink);min-width:0}
-.tile.selected,.choice.selected,.swatch.selected{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
-.tile-art{height:115px;display:grid;place-items:center;margin-bottom:10px;background:#e8dccb}
-.art-minimal{background:#e8e6de}.art-vintage{background:#dfc9a9}.art-sophisticated{background:#ddd0c3}.art-cute{background:#f0dadd}
-.mini-paper{width:68px;height:82px;background:#fffaf0;border:1px solid #d6c5ac;box-shadow:2px 5px 12px #49351b20;position:relative;transform:rotate(-3deg)}
-.mini-paper:after{content:"";position:absolute;inset:7px;border:1px solid #dfcfb6}
-.art-vintage .mini-paper{background:#f1dfbc}.art-sophisticated .mini-paper{border:3px double #713840}.art-cute .mini-paper{background:#fff0f3;border-radius:4px}
-.tile strong{display:block;font:500 22px var(--serif)}
-.tile small{display:block;font-size:10px;line-height:1.6;color:var(--muted);margin-top:4px}
-.editor-grid{display:grid;gap:22px}
-.field{margin-bottom:16px}
-.field label,.field-label{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffaf3;color:var(--ink);border-radius:0;padding:12px}
-.field textarea{min-height:180px;resize:vertical;line-height:1.8}
-.field input::placeholder,.field textarea::placeholder{color:#b5a593}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.choice{border:1px solid var(--line);padding:12px 4px;background:#fbf6ee;text-align:center;color:var(--ink);font-size:11px;line-height:1.8}
-.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.swatch{border:1px solid var(--line);background:#fbf6ee;padding:5px;text-align:center;font-size:9px;color:var(--muted)}
-.swatch-color{height:38px;margin-bottom:6px;border:1px solid #0000000a}
-.paper-sheet{position:relative;padding:30px 23px;min-height:330px;background-color:#fffaf0;background-image:repeating-linear-gradient(0deg,#8d6b3c05 0px,#8d6b3c05 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at 20% 30%,#c8ad7b0b 0,transparent 55%);box-shadow:0 6px 20px #49351b10;border:1px solid #dfd0b7;overflow-wrap:anywhere}
-.paper-sheet:before{content:"";position:absolute;inset:9px;border:1px solid #bca27c50;pointer-events:none}
-.paper-sheet>*{position:relative}
-.paper-sheet.vintage{background-color:#f2e1bf;background-image:repeating-linear-gradient(0deg,#8d6b3c09 0px,#8d6b3c09 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at 15% 20%,#a7804930 0,transparent 60%);border-color:#cbb38d}
-.paper-sheet.white{background-color:#fff}
-.paper-sheet.pink{background-color:#fbe8ec}
-.paper-sheet.purple{background-color:#eee6f8}
-.paper-sheet.yellow{background-color:#f7efcf}
-.paper-sheet.blue{background-color:#e5eff6}
-.paper-sheet.green{background-color:#e7eddf}
-.paper-sheet.maroon{background-color:#5b0d18;color:#fff3e5}
-.paper-sheet.teal{background-color:#083b3a;color:#fff4e5}
-.paper-sheet.chestnut{background-color:#8a4e2a;color:#fff5e8}
-.paper-sheet.burgundy{background-color:#713840;color:#fff4e9}
-.paper-sheet.navy{background-color:#1d3048;color:#fff5e8}
-.paper-sheet.army{background-color:#51583a;color:#fff5e8}
-.paper-sheet .greeting{font:20px var(--serif);margin-bottom:13px}
-.paper-sheet .message{font:18px/1.8 var(--serif);white-space:pre-wrap;min-height:100px}
-.paper-sheet.minimal .message{font:13px/1.9 var(--sans)}
-.paper-sheet.aesthetic .message{font:19px/1.8 var(--serif);letter-spacing:.2px}
-.paper-sheet.handwritten .message{font:italic 22px/1.65 var(--serif)}
-.paper-sheet.typewriter .message{font:14px/1.9 "Special Elite",monospace}
-.paper-sheet .signature{text-align:right;font:italic 21px var(--serif);margin-top:23px}
-.paper-sheet.dark .greeting,.paper-sheet.dark .message,.paper-sheet.dark .signature{color:inherit}
-.envelope-stage{padding:32px 10px;background:#e8ddcc;border:1px solid #d8c6ad;display:grid;place-items:center;overflow:hidden}
-.envelope{width:min(100%,320px);aspect-ratio:1.5;position:relative;background:#eee0c7;box-shadow:0 8px 18px #49351b20;overflow:hidden;border:1px solid #00000012;transition:transform .8s ease}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,#00000010 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.6%,#00000010 50%,transparent 50.6%);pointer-events:none}
-.envelope:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 66%);background:linear-gradient(145deg,#ffffff18,#0000000a);border-bottom:1px solid #00000010;pointer-events:none}
-.envelope.vintage-env{background-color:#e9d3ad;background-image:repeating-linear-gradient(0deg,#8d6b3c0a 0px,#8d6b3c0a 1px,transparent 1px,transparent 4px)}
-.envelope.white-env{background:#fff}.envelope.pink-env{background:#f5dfe3}.envelope.purple-env{background:#e5dcf1}.envelope.yellow-env{background:#f2e6b9}.envelope.blue-env{background:#dbe7f0}.envelope.green-env{background:#dce5d2}.envelope.maroon-env{background:#5b0d18}.envelope.teal-env{background:#083b3a}.envelope.chestnut-env{background:#8a4e2a}.envelope.burgundy-env{background:#713840}.envelope.navy-env{background:#1d3048}.envelope.army-env{background:#51583a}
-.wax{position:absolute;z-index:3;top:52%;left:50%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#713840;color:#f8e9d3;border:3px solid #ffffff20;box-shadow:0 2px 5px #0002;font:23px var(--serif)}
-.wax.gold{background:#ad873d;color:#fff2cb}.wax.pink{background:#bf7f91;color:#fff1f3}.wax.sage{background:#66745a;color:#f5f1dd}.wax.lavender{background:#8d79a7;color:#f8f0ff}.wax.red{background:#a52832;color:#ffe9dd}.wax.dark{background:#3e2926}
-.wax.flower{border-radius:45% 55% 43% 57%}
-.wax.kiss{background:transparent;border:0;box-shadow:none;font-size:42px}
-.hint{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}
-.final-preview{display:grid;gap:18px}
-.hidden{display:none!important}
-footer{text-align:center;padding:25px;border-top:1px solid var(--line);font:20px var(--serif);color:var(--wine)}
-footer small{display:block;font:9px var(--sans);letter-spacing:2px;color:var(--muted);margin-top:7px}
-
-/* Recipient's storybook mail delivery */
-.delivery-scene{position:relative;min-height:390px;overflow:hidden;background:linear-gradient(#dcdfe0 0%,#f4e5d0 66%,#b8b994 66%,#8e9b77 100%);transition:transform 1s ease,opacity .8s ease;transform-origin:75% 75%}
-.sky-sun{position:absolute;top:28px;right:28px;width:48px;height:48px;border-radius:50%;background:#e8cda1;box-shadow:0 0 45px #e8cda155}
-.cloud{position:absolute;top:57px;left:12%;width:75px;height:19px;border-radius:30px;background:#ffffff65}
-.cloud:before{content:"";position:absolute;width:32px;height:30px;left:15px;top:-14px;border-radius:50%;background:inherit}
-.house{position:absolute;left:50%;bottom:105px;transform:translateX(-50%);width:min(68%,280px);height:178px;background:#ead9c1;border:1px solid #c7b398;box-shadow:0 6px 16px #49351b16}
-.roof{position:absolute;top:-57px;left:-8%;width:116%;height:70px;background:#77484a;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.window{position:absolute;left:22px;top:35px;width:46px;height:52px;background:#b8c9c3;border:5px solid #fff1dc}
-.window:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #fff1dc}
-.door{position:absolute;right:25px;bottom:0;width:53px;height:104px;background:#7a4a4a;border:5px solid #f5e8d4;border-bottom:0}
-.door:after{content:"";position:absolute;right:5px;top:52%;width:5px;height:5px;border-radius:50%;background:#d8bd83}
-.path{position:absolute;bottom:0;left:42%;width:30%;height:118px;background:#d6c5a9;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
-.mailbox{position:absolute;z-index:3;right:10%;bottom:28px;width:67px;height:61px;background:#713840;border:2px solid #592a30;border-radius:5px 5px 2px 2px;box-shadow:0 6px 9px #3d2c2225;transition:transform .8s ease}
-.mailbox:before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;height:12px;border-radius:4px;background:#875158}
-.mailbox:after{content:"";position:absolute;left:12px;right:12px;top:20px;height:5px;background:#442329;border-radius:3px}
-.flag{position:absolute;z-index:2;top:-23px;right:-8px;width:5px;height:24px;background:#b18a54;transform-origin:bottom;transition:transform .5s ease}
-.flag:after{content:"";position:absolute;top:0;width:20px;height:10px;background:#b18a54}
-.postman{position:absolute;z-index:4;left:-70px;bottom:91px;font-size:43px;filter:drop-shadow(0 4px 2px #463b2a25)}
-.postman.walk{animation:walk 3s ease-in-out forwards}
-@keyframes walk{0%{left:-70px;transform:translateY(0)}20%{transform:translateY(-3px)}40%{transform:translateY(0)}65%{left:57%;transform:translateY(-3px)}80%{left:57%;transform:translateY(0)}100%{left:57%;opacity:0}}
-.delivery-note{position:absolute;z-index:5;right:calc(10% + 20px);bottom:75px;width:26px;height:18px;background:#fff5e3;border:1px solid #c6ad8b;opacity:0}
-.delivery-note.delivered{animation:deliver .8s ease forwards}
-@keyframes deliver{0%{opacity:0;transform:translateY(10px)}45%{opacity:1;transform:translateY(-24px)}100%{opacity:1;transform:translateY(-5px)}}
-.delivery-scene.zoom{transform:scale(2.4);opacity:0}
-.delivery-message{text-align:center;padding:22px 6px}
-.delivery-message h2{color:var(--wine)}
-.delivery-message p{font:18px var(--serif);color:var(--muted)}
-.recipient-envelope{position:relative;width:min(85%,340px);aspect-ratio:1.5;margin:22px auto;background:#f1e2c8;border:1px solid #c7b18f;box-shadow:0 16px 32px #3b291d24;overflow:hidden;cursor:pointer;perspective:600px}
-.recipient-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49%,#00000012 50%,transparent 51%),linear-gradient(-32deg,transparent 49%,#00000012 50%,transparent 51%)}
-.recipient-flap{position:absolute;z-index:2;inset:0;background:#e6d3b5;clip-path:polygon(0 0,100% 0,50% 67%);transform-origin:top;transition:transform .9s ease}
-.recipient-envelope.opened .recipient-flap{transform:rotateX(180deg)}
-.recipient-envelope.opened .wax{opacity:0;transition:opacity .3s}
-.recipient-letter{position:relative;z-index:4;padding:25px 20px;background:#fffaf0;border:1px solid #dfd0b7;box-shadow:0 10px 25px #3b291d14;animation:reveal .8s ease both;overflow-wrap:anywhere}
-@keyframes reveal{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile-art{height:145px}.editor-grid{grid-template-columns:1fr 1fr;align-items:start}.final-preview{grid-template-columns:1fr 1fr;align-items:center}.delivery-scene{min-height:440px}}
-@media(max-width:420px){main{padding-left:15px;padding-right:15px}.logo{font-size:22px}.screen{padding-top:27px}.paper-sheet{padding:25px 17px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>heylisten — some things are easier to say with a song.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Instrument Serif, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        paper: '#FAF8F5',
+                        ink: '#1C1917',
+                        subtle: '#78716C',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1917;
+            overflow-x: hidden;
+        }
+        .letter-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        }
+        .letter-card:hover {
+            transform: translateY(-3px);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D6D3D1;
+            border-radius: 9999px;
+        }
+    </style>
 </head>
-<body>
-<div class="top">A little place for letters worth keeping</div>
-<header>
-  <div class="logo">The Vintage<br>Post Office<small>Letters, sealed with love</small></div>
-  <div class="step-count" id="stepCount">WELCOME</div>
-</header>
+<body class="min-h-screen flex flex-col selection:bg-stone-800 selection:text-stone-100">
 
-<main>
-<section class="screen active" id="s0">
-  <div class="intro">
-    <div class="eyebrow">Your own little post office</div>
-    <div class="stamp"><span>✉</span></div>
-    <h1>Some things<br>are best said<br><em>in a letter.</em></h1>
-    <p>Create a letter for someone who matters. Choose your stationery, write your words, and seal it with care.</p>
-    <div class="actions"><button class="btn" onclick="go(1)">Write a letter ↗</button></div>
-  </div>
-</section>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo: heylisten -->
+            <button onclick="switchView('home')" class="text-left focus:outline-none group">
+                <span class="font-serif text-2xl sm:text-3xl tracking-tight text-stone-900 lowercase group-hover:opacity-75 transition-opacity">heylisten</span>
+            </button>
 
-<section class="screen" id="s1">
-  <button class="back" onclick="go(0)">← Back</button>
-  <div class="section-intro"><div class="eyebrow">First, set the mood</div><h2>Choose your aesthetic.</h2><p>Pick a starting style. You can still customize every detail afterward.</p></div>
-  <div class="grid">
-    <button class="tile" onclick="preset('minimal')"><div class="tile-art art-minimal"><div class="mini-paper"></div></div><strong>Clean Minimalist</strong><small>Quiet, clean, and timeless.</small></button>
-    <button class="tile" onclick="preset('vintage')"><div class="tile-art art-vintage"><div class="mini-paper"></div></div><strong>Vintage</strong><small>Old paper and typewriter charm.</small></button>
-    <button class="tile" onclick="preset('sophisticated')"><div class="tile-art art-sophisticated"><div class="mini-paper"></div></div><strong>Sophisticated</strong><small>Deep colors and understated luxury.</small></button>
-    <button class="tile" onclick="preset('cute')"><div class="tile-art art-cute"><div class="mini-paper"></div></div><strong>Cute</strong><small>Pastels and lovely details.</small></button>
-  </div>
-  <div class="actions"><button class="btn secondary" onclick="preset('custom')">Create my own</button></div>
-</section>
+            <!-- Nav Links: browse • leave a song • about -->
+            <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-stone-500">
+                <button id="nav-browse" onclick="switchView('browse')" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1">
+                    browse
+                </button>
+                <span class="text-stone-300 select-none">•</span>
+                <button id="nav-send" onclick="initiateLeaveASong()" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1 font-medium text-stone-800">
+                    leave a song
+                </button>
+                <span class="text-stone-300 select-none">•</span>
+                <button id="nav-about" onclick="switchView('about')" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1">
+                    about
+                </button>
+            </nav>
+        </div>
+    </header>
 
-<section class="screen" id="s2">
-  <button class="back" onclick="go(1)">← Back to aesthetics</button>
-  <div class="section-intro"><div class="eyebrow">Your words come first</div><h2>Write your letter.</h2><p>Your stationery preview updates as you write.</p></div>
-  <div class="editor-grid">
-    <div>
-      <div class="field"><label for="recipient">To someone called</label><input id="recipient" maxlength="80" placeholder="Their name" oninput="update()"></div>
-      <div class="field"><label for="title">Letter title (optional)</label><input id="title" maxlength="100" placeholder="A title, if you want one" oninput="update()"></div>
-      <div class="field"><label for="message">Your letter</label><textarea id="message" maxlength="10000" placeholder="Dear ...&#10;&#10;Write your letter here." oninput="update()"></textarea></div>
-      <div class="field"><label for="sender">Signed with love,</label><input id="sender" maxlength="80" placeholder="Your name" oninput="update()"></div>
-      <div class="actions" style="justify-content:flex-start"><button class="btn" onclick="go(3)">Choose paper, font & envelope ↗</button></div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow">
+
+        <!-- 1. HOMEPAGE (/) -->
+        <section id="view-home" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+            <!-- Hero -->
+            <div class="text-center max-w-2xl mx-auto space-y-6">
+                <h1 class="font-serif text-4xl sm:text-6xl text-stone-900 tracking-tight leading-[1.08]">
+                    Words you couldn't say out loud, paired with a song.
+                </h1>
+
+                <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-normal">
+                    Send a letter attached to a track, or search your name to see what someone left for you.
+                </p>
+
+                <!-- Hero Buttons: [ Leave a Song ] • [ Search Your Name ] -->
+                <div class="pt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="initiateLeaveASong()" class="px-6 py-3 rounded-2xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-all shadow-sm">
+                        Leave a Song
+                    </button>
+                    <span class="text-stone-300 hidden sm:inline select-none">•</span>
+                    <button onclick="switchView('browse', true)" class="px-6 py-3 rounded-2xl bg-white border border-stone-200/90 text-stone-800 text-sm font-medium hover:bg-stone-100/70 transition-all">
+                        Search Your Name
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two Feature Cards -->
+            <div class="mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 — Send a Track -->
+                <div class="bg-white rounded-3xl border border-stone-200/80 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-3">
+                        <div class="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center">
+                            <i data-lucide="music" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-stone-900">Send a Track</h2>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Pick a song that says what you mean, write a message to go with it, and leave it in the archive.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                            Write a Message
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 — Check for Your Name -->
+                <div class="bg-white rounded-3xl border border-stone-200/80 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-3">
+                        <div class="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-stone-900">Check for Your Name</h2>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Someone might have left a song waiting for you. Look up your name to read the notes dedicated to you.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <button onclick="switchView('browse', true)" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-900 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                            Browse Messages
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SUBMIT FORM (/send) -->
+        <section id="view-send" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="mb-6 flex items-center justify-between">
+                <button onclick="switchView('home')" class="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>back</span>
+                </button>
+                <span class="text-[11px] text-stone-500 bg-stone-200/60 px-2.5 py-1 rounded-full">
+                    sending anonymously
+                </span>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 sm:p-8">
+                <!-- Header: leave a song -->
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 lowercase mb-6">leave a song</h2>
+
+                <form id="send-note-form" onsubmit="handleNoteSubmit(event)" class="space-y-5">
+                    
+                    <!-- Recipient Input -->
+                    <div>
+                        <label for="input-recipient" class="block text-xs font-medium text-stone-700 mb-1.5">
+                            Who is this for?
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-recipient"
+                            required
+                            maxlength="35"
+                            placeholder="First name, nickname, or initials" 
+                            class="w-full px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                        >
+                    </div>
+
+                    <!-- Song Input -->
+                    <div>
+                        <label class="block text-xs font-medium text-stone-700 mb-1.5">
+                            Pick a track
+                        </label>
+                        
+                        <!-- Selected Track Display -->
+                        <div id="selected-song-box" class="hidden p-3 rounded-2xl bg-stone-900 text-white flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img id="selected-song-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-stone-800 flex-shrink-0">
+                                <div class="min-w-0">
+                                    <p id="selected-song-title" class="text-xs sm:text-sm font-medium truncate">Song Title</p>
+                                    <p id="selected-song-artist" class="text-[11px] text-stone-400 truncate">Artist</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="clearSelectedSong()" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[11px] text-stone-300 flex-shrink-0 transition-colors">
+                                Change
+                            </button>
+                        </div>
+
+                        <!-- Search Track Input -->
+                        <div id="song-search-wrapper" class="relative">
+                            <div class="relative flex items-center">
+                                <i data-lucide="music" class="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none"></i>
+                                <input 
+                                    type="text" 
+                                    id="song-search-input"
+                                    oninput="handleSongSearch(this.value)"
+                                    placeholder="Search song title or artist..." 
+                                    autocomplete="off"
+                                    class="w-full pl-10 pr-10 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                                >
+                                <div id="song-search-spinner" class="hidden absolute right-3.5">
+                                    <div class="w-4 h-4 border-2 border-stone-300 border-t-stone-800 rounded-full animate-spin"></div>
+                                </div>
+                            </div>
+
+                            <!-- Dropdown Results -->
+                            <div id="song-results-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl border border-stone-200 shadow-xl max-h-60 overflow-y-auto custom-scroll divide-y divide-stone-100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Box -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-message" class="block text-xs font-medium text-stone-700">
+                                Your message
+                            </label>
+                            <span id="char-counter" class="text-[11px] text-stone-400">0 / 450</span>
+                        </div>
+                        <textarea 
+                            id="input-message"
+                            required
+                            rows="4"
+                            maxlength="450"
+                            oninput="updateCharCount(this)"
+                            placeholder="Say whatever you’ve been holding onto..." 
+                            class="w-full p-4 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 leading-relaxed placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all resize-none"
+                        ></textarea>
+                    </div>
+
+                    <!-- Signature Input -->
+                    <div>
+                        <label for="input-signature" class="block text-xs font-medium text-stone-700 mb-1.5">
+                            From <span class="text-stone-400 font-normal">(optional)</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-signature"
+                            maxlength="30"
+                            placeholder="Your name, initials, or leave blank" 
+                            class="w-full px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                        >
+                    </div>
+
+                    <!-- Submit Button: [ Send Note ] -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-all shadow-sm">
+                            Send Note
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. CONFIRMATION STATE (/sent) -->
+        <section id="view-sent" class="hidden max-w-lg mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
+            <div class="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-10 shadow-sm space-y-5">
+                <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-800 flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                
+                <!-- Header: Left in the archive. -->
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900">Left in the archive.</h2>
+                
+                <!-- Body: Your song and message for [Name] are now in the archive. Now it's just waiting to be found. -->
+                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    Your song and message for <span id="sent-recipient-name" class="font-medium text-stone-900">[Name]</span> are now in the archive. Now it's just waiting to be found.
+                </p>
+
+                <!-- Buttons: [ Send Another ] • [ Browse Archive ] -->
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="resetAndSendAnother()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                        Send Another
+                    </button>
+                    <span class="text-stone-300 select-none">•</span>
+                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                        Browse Archive
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BROWSE & SEARCH (/browse) -->
+        <section id="view-browse" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="max-w-xl mx-auto text-center space-y-4 mb-10">
+                <!-- Header: the archive -->
+                <h2 class="font-serif text-4xl sm:text-5xl text-stone-900 lowercase">the archive</h2>
+                
+                <!-- Search Input: Search a name... -->
+                <div class="relative flex items-center pt-2">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-4 pointer-events-none"></i>
+                    <input 
+                        type="text" 
+                        id="browse-search-input"
+                        oninput="filterArchive()"
+                        placeholder="Search a name..." 
+                        class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-stone-200/90 shadow-sm text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                    >
+                    <button id="clear-search-btn" onclick="clearArchiveSearch()" class="hidden absolute right-3.5 text-stone-400 hover:text-stone-700 p-1">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Archive Cards Grid -->
+            <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Empty Search State: Nothing under "[Searched Name]" yet. → [ Clear Search ] -->
+            <div id="archive-empty-state" class="hidden text-center py-16 px-4 max-w-md mx-auto">
+                <p class="text-sm sm:text-base text-stone-600 mb-4">
+                    Nothing under "<span id="empty-searched-name" class="font-medium text-stone-900"></span>" yet.
+                </p>
+                <button onclick="clearArchiveSearch()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-stone-900 hover:underline">
+                    <span>→ Clear Search</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. ABOUT (/about) -->
+        <section id="view-about" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+            <div class="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-10 shadow-sm space-y-5">
+                <!-- Header: about heylisten -->
+                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 lowercase">about heylisten</h2>
+                
+                <!-- Exact Body Copy -->
+                <p class="text-stone-600 text-base leading-relaxed">
+                    Sometimes it’s easier to send a song than to explain what you’re feeling. heylisten is a quiet place to leave the things you couldn't say out loud, paired with the track that said it first. No accounts, no likes, no comments.
+                </p>
+
+                <div class="pt-3 flex items-center gap-3">
+                    <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                        Leave a Song
+                    </button>
+                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                        Browse Archive
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== ANONYMOUS CONFIRMATION MODAL ==================== -->
+    <!-- Shown when clicking Leave a Song / Create before opening the form -->
+    <div id="anon-modal" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-xl border border-stone-200/80 space-y-4">
+            <div class="w-10 h-10 rounded-2xl bg-stone-100 text-stone-800 flex items-center justify-center">
+                <i data-lucide="eye-off" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-stone-900">Sending anonymously</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                No account is needed and your identity stays private. Once left in the archive, anyone searching that name can read your note and listen to the track.
+            </p>
+            <div class="pt-2 flex items-center gap-2.5">
+                <button onclick="closeAnonModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 text-xs font-medium transition-colors">
+                    Cancel
+                </button>
+                <button onclick="proceedToSendForm()" class="flex-1 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition-colors">
+                    Continue
+                </button>
+            </div>
+        </div>
     </div>
-    <div>
-      <div class="field-label">Live letter preview</div>
-      <div id="paperPreview" class="paper-sheet vintage">
-        <div id="pvTitle" class="paper-title"></div>
-        <div id="pvGreeting" class="greeting">Dear someone special,</div>
-        <div id="pvMessage" class="message">Your words will appear here.</div>
-        <div id="pvSender" class="signature"></div>
-      </div>
+
+    <!-- ==================== FULL NOTE READER MODAL ==================== -->
+    <div id="note-detail-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeDetailModal()">
+        <div class="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative">
+            <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Top: To: [Recipient Name] • time -->
+            <div class="flex items-center gap-2 text-xs text-stone-500 mb-4">
+                <span class="font-medium text-stone-900 text-sm">To: <span id="detail-recipient">Name</span></span>
+                <span>•</span>
+                <span id="detail-time">2h ago</span>
+            </div>
+
+            <!-- Track Bar -->
+            <div class="p-3 rounded-2xl bg-stone-900 text-white flex items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img id="detail-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-stone-800 flex-shrink-0">
+                    <div class="min-w-0">
+                        <p id="detail-track" class="text-xs sm:text-sm font-medium truncate">♪ Song Title — Artist</p>
+                    </div>
+                </div>
+                <button id="detail-play-btn" onclick="toggleDetailAudio()" class="w-9 h-9 rounded-full bg-white text-stone-900 flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0">
+                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                </button>
+            </div>
+
+            <!-- Full Message -->
+            <p id="detail-message" class="text-stone-800 text-base leading-relaxed whitespace-pre-line mb-6">
+                "Message text"
+            </p>
+
+            <!-- Bottom Signature -->
+            <div class="pt-4 border-t border-stone-200/70 text-right">
+                <span id="detail-signature" class="text-sm text-stone-600 italic">— anonymous</span>
+            </div>
+        </div>
     </div>
-  </div>
-</section>
 
-<section class="screen" id="s3">
-  <button class="back" onclick="go(2)">← Back to your letter</button>
-  <div class="section-intro"><div class="eyebrow">The finishing touch</div><h2>Stationery studio.</h2><p>Choose your paper, font, envelope, and seal.</p></div>
-  <div class="editor-grid">
-    <div>
-      <div class="field"><label for="paper">Letter paper</label><select id="paper" onchange="update()">
-        <option value="vintage">Vintage textured parchment</option><option value="white">Classic white</option><option value="pink">Pastel pink</option><option value="purple">Pastel purple</option><option value="yellow">Pastel yellow</option><option value="blue">Pastel blue</option><option value="green">Pastel green</option><option value="maroon">Deep maroon · #5B0D18</option><option value="teal">Deep teal · #083B3A</option><option value="chestnut">Chestnut · #8A4E2A</option><option value="burgundy">Burgundy</option><option value="navy">Navy blue</option><option value="army">Army green</option>
-      </select></div>
-      <div class="field"><label for="font">Letter font</label><select id="font" onchange="update()"><option value="classic">Classic serif</option><option value="aesthetic">Aesthetic</option><option value="minimal">Minimalist</option><option value="handwritten">Handwritten style</option><option value="typewriter">Vintage typewriter</option></select></div>
-      <div class="field"><label for="envelopeStyle">Envelope style</label><select id="envelopeStyle" onchange="update()"><option value="classic">Classic pointed flap</option><option value="vintage-env">Vintage textured</option><option value="square">Square minimalist</option><option value="floral">Romantic floral</option></select></div>
-      <div class="field"><div class="field-label">Envelope color</div><div class="swatches" id="envSwatches"></div></div>
-      <div class="field"><div class="field-label">Seal style</div><div class="choices" id="sealChoices">
-        <button class="choice selected" onclick="setSeal('wax',this)">♥<br>Wax seal</button>
-        <button class="choice" onclick="setSeal('flower',this)">✿<br>Flower</button>
-        <button class="choice" onclick="setSeal('kiss',this)">💋<br>Kissmark</button>
-      </div></div>
-      <div id="waxOptions">
-        <div class="field"><label for="waxColor">Wax color</label><select id="waxColor" onchange="update()"><option value="wine">Burgundy</option><option value="red">Classic red</option><option value="gold">Antique gold</option><option value="pink">Rose pink</option><option value="sage">Sage green</option><option value="lavender">Lavender</option><option value="dark">Dark chocolate</option></select></div>
-        <div class="field"><label for="initials">Wax seal initials (optional)</label><input id="initials" maxlength="3" placeholder="e.g. AM" oninput="update()"></div>
-      </div>
-      <div id="flowerOptions" class="hidden"><div class="field"><label for="flower">Choose a flower</label><select id="flower" onchange="update()"><option value="🌻">Sunflower</option><option value="🌼">Daisy</option><option value="🌷">Tulip</option><option value="🌸">Orchid-inspired blossom</option><option value="💐">Dried flower bouquet</option></select></div></div>
-      <div id="kissOptions" class="hidden"><div class="field"><label for="kissColor">Kissmark shade</label><select id="kissColor" onchange="update()"><option value="#a52832">Classic red</option><option value="#bf7185">Rose pink</option><option value="#713840">Burgundy</option></select></div></div>
+    <!-- Subtle Toast Notification -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-stone-900 text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-medium" id="toast-text">
+            Notice
+        </div>
     </div>
-    <div>
-      <div class="field-label">Letter paper preview</div>
-      <div id="paperPreview2" class="paper-sheet vintage"><div id="p2Title" class="paper-title"></div><div id="p2Greeting" class="greeting"></div><div id="p2Message" class="message"></div><div id="p2Sender" class="signature"></div></div>
-      <div class="field-label" style="margin-top:25px">Envelope preview</div>
-      <div class="envelope-stage"><div id="envPreview" class="envelope"><div id="waxPreview" class="wax">♥</div></div></div>
-    </div>
-  </div>
-  <div class="actions"><button class="btn" onclick="go(4)">Preview finished letter ↗</button></div>
-</section>
 
-<section class="screen" id="s4">
-  <button class="back" onclick="go(3)">← Back to stationery</button>
-  <div class="section-intro"><div class="eyebrow">Made with care</div><h2>Your finished letter.</h2><p>Review your design before previewing the recipient's experience.</p></div>
-  <div class="final-preview">
-    <div id="finalPaper" class="paper-sheet vintage"><div id="fTitle" class="paper-title"></div><div id="fGreeting" class="greeting"></div><div id="fMessage" class="message"></div><div id="fSender" class="signature"></div></div>
-    <div><div class="field-label">Your envelope</div><div class="envelope-stage"><div id="finalEnv" class="envelope"><div id="finalWax" class="wax">♥</div></div></div></div>
-  </div>
-  <div class="actions"><button class="btn secondary" onclick="go(2)">Edit letter</button><button class="btn secondary" onclick="go(3)">Edit stationery</button></div>
-  <div class="actions"><button class="btn" onclick="go(5);resetDelivery()">Preview recipient delivery ↗</button></div>
-  <p class="hint" style="text-align:center">This is a local preview. It has not been uploaded or shared.</p>
-</section>
+    <!-- Hidden Audio Element for 30s Previews -->
+    <audio id="audio-player" preload="none"></audio>
 
-<section class="screen" id="s5">
-  <button class="back" onclick="go(4)">← Back to preview</button>
-  <div class="section-intro"><div class="eyebrow">A special delivery</div><h2>The post has arrived.</h2><p>Watch a little letter make its way to your door.</p></div>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-stone-200/80 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs sm:text-sm text-stone-500">
+                <span class="font-serif text-base text-stone-800 lowercase">heylisten</span> — some things are easier to say with a song.
+            </p>
+        </div>
+    </footer>
 
-  <div id="deliveryScene" class="delivery-scene">
-    <div class="sky-sun"></div><div class="cloud"></div><div class="path"></div>
-    <div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div>
-    <div id="deliveryPostman" class="postman">🚶🏻‍♂️</div>
-    <div id="deliveryNote" class="delivery-note"></div>
-    <div id="deliveryMailbox" class="mailbox"><div id="deliveryFlag" class="flag"></div></div>
-  </div>
+    <script>
+        // ==================== DATA & STATE ====================
+        let archiveNotes = [
+            {
+                id: '101',
+                recipient: 'Luna',
+                timeAgo: '2h ago',
+                songTitle: 'Multo',
+                artist: 'Cup of Joe',
+                cover: 'https://placehold.co/200x200/1c1917/faf8f5?text=Multo',
+                previewUrl: '',
+                message: "Every time this plays on my late drive home, I still look over expecting you to hum the chorus. Hope you're doing okay.",
+                signature: 'anonymous'
+            },
+            {
+                id: '102',
+                recipient: 'Gab',
+                timeAgo: '5h ago',
+                songTitle: 'Tadhana',
+                artist: 'Up Dharma Down',
+                cover: 'https://placehold.co/200x200/292524/faf8f5?text=Tadhana',
+                previewUrl: '',
+                message: "Thank you for checking up on me during finals week. You made heavy days feel so much lighter.",
+                signature: 'J.'
+            },
+            {
+                id: '103',
+                recipient: 'Alex',
+                timeAgo: '1d ago',
+                songTitle: 'Sparks',
+                artist: 'Coldplay',
+                cover: 'https://placehold.co/200x200/1e293b/f8fafc?text=Sparks',
+                previewUrl: '',
+                message: "We never really said goodbye, we just stopped talking. If we ever cross paths again, I hope we're both happier.",
+                signature: 'anonymous'
+            },
+            {
+                id: '104',
+                recipient: 'Mika',
+                timeAgo: '2d ago',
+                songTitle: 'Oceans & Engines',
+                artist: 'NIKI',
+                cover: 'https://placehold.co/200x200/0f172a/f8fafc?text=NIKI',
+                previewUrl: '',
+                message: "Saw you laughing with your friends earlier. Didn't want to interrupt your peace, just glad you're smiling.",
+                signature: 'table by the window'
+            },
+            {
+                id: '105',
+                recipient: 'Kai',
+                timeAgo: '3d ago',
+                songTitle: 'Pasilyo',
+                artist: 'SunKissed Lola',
+                cover: 'https://placehold.co/200x200/44403c/faf8f5?text=Pasilyo',
+                previewUrl: '',
+                message: "Still quietly rooting for every single dream you told me about at 2 AM.",
+                signature: 'A.'
+            },
+            {
+                id: '106',
+                recipient: 'Sam',
+                timeAgo: '4d ago',
+                songTitle: 'About You',
+                artist: 'The 1975',
+                cover: 'https://placehold.co/200x200/27272a/fafafa?text=1975',
+                previewUrl: '',
+                message: "Some songs just belong to one person forever. This one is yours.",
+                signature: 'anonymous'
+            }
+        ];
 
-  <div id="deliveryMessage" class="delivery-message">
-    <h2>Someone sent you a letter.</h2>
-    <p>There's something waiting in your mailbox.</p>
-    <button class="btn" onclick="startDelivery()">Watch the delivery ↗</button>
-  </div>
+        const FALLBACK_SONGS = [
+            { title: 'Multo', artist: 'Cup of Joe', cover: 'https://placehold.co/200x200/1c1917/faf8f5?text=Multo', previewUrl: '' },
+            { title: 'Tadhana', artist: 'Up Dharma Down', cover: 'https://placehold.co/200x200/292524/faf8f5?text=Tadhana', previewUrl: '' },
+            { title: 'Pasilyo', artist: 'SunKissed Lola', cover: 'https://placehold.co/200x200/44403c/faf8f5?text=Pasilyo', previewUrl: '' },
+            { title: 'Sparks', artist: 'Coldplay', cover: 'https://placehold.co/200x200/1e293b/f8fafc?text=Sparks', previewUrl: '' },
+            { title: 'About You', artist: 'The 1975', cover: 'https://placehold.co/200x200/27272a/fafafa?text=1975', previewUrl: '' },
+            { title: 'Oceans & Engines', artist: 'NIKI', cover: 'https://placehold.co/200x200/0f172a/f8fafc?text=NIKI', previewUrl: '' }
+        ];
 
-  <div id="mailboxAction" class="actions hidden"><button class="btn" onclick="zoomToEnvelope()">Open your mailbox ↗</button></div>
+        let selectedTrack = null;
+        let activeDetailNote = null;
+        let currentlyPlayingId = null;
+        let searchDebounce = null;
+        const audioPlayer = document.getElementById('audio-player');
 
-  <div id="envelopeReveal" class="hidden">
-    <div class="delivery-message"><div class="eyebrow">A letter addressed to you</div><h2>Your letter awaits.</h2><p>Someone took the time to write to you.</p></div>
-    <div id="recipientEnvelope" class="recipient-envelope" onclick="openRecipientLetter()"><div class="recipient-flap"></div><div id="recipientWax" class="wax">♥</div></div>
-    <div class="actions"><button class="btn" onclick="openRecipientLetter()">Open Letter ✉</button></div>
-  </div>
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderArchive();
+            hydrateSeedPreviews();
+        });
 
-  <div id="recipientLetter" class="hidden">
-    <div id="recipientPaper" class="recipient-letter paper-sheet vintage">
-      <div id="rTitle" class="paper-title"></div><div id="rGreeting" class="greeting"></div><div id="rMessage" class="message"></div><div id="rSender" class="signature"></div>
-    </div>
-  </div>
-  <div class="actions"><button class="btn secondary" onclick="resetDelivery()">Replay delivery ↻</button></div>
-  <p class="hint">This is a demonstration using the letter you just created. Real recipient links and delivery notifications will need Firebase integration.</p>
-</section>
-</main>
-<footer>The Vintage Post Office<small>LETTERS, SEALED WITH LOVE</small></footer>
+        async function hydrateSeedPreviews() {
+            for (let note of archiveNotes) {
+                try {
+                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(note.songTitle + ' ' + note.artist)}&entity=song&limit=1`);
+                    const data = await res.json();
+                    if (data.results && data.results.length > 0) {
+                        note.previewUrl = data.results[0].previewUrl || '';
+                        note.cover = data.results[0].artworkUrl100.replace('100x100bb', '200x200bb');
+                    }
+                } catch (e) {
+                    // Fallback silently
+                }
+            }
+            renderArchive();
+        }
 
-<script>
-const $=id=>document.getElementById(id);
-const colors=[
-["vintage","Vintage","#e9d3ad"],["white","White","#fff"],["pink","Pink","#f5dfe3"],
-["purple","Lavender","#e5dcf1"],["yellow","Butter","#f2e6b9"],["blue","Powder blue","#dbe7f0"],
-["green","Sage","#dce5d2"],["maroon","Deep wine","#5b0d18"],["teal","Deep teal","#083b3a"],
-["chestnut","Chestnut","#8a4e2a"],["burgundy","Burgundy","#713840"],["navy","Navy","#1d3048"],
-["army","Army green","#51583a"]
-];
-let sealType="wax",envColor="vintage";
+        // ==================== VIEW NAVIGATION ====================
+        function switchView(viewName, focusSearch = false) {
+            stopAudio();
 
-function go(n){
-  document.querySelectorAll(".screen").forEach((s,i)=>s.classList.toggle("active",i===n));
-  $("stepCount").textContent=["WELCOME","01 / AESTHETIC","02 / YOUR LETTER","03 / STATIONERY","04 / PREVIEW","SPECIAL DELIVERY"][n]||"THE VINTAGE POST OFFICE";
-  window.scrollTo({top:0,behavior:"smooth"});
-  update();
-}
-function preset(name){
-  const papers={minimal:"white",vintage:"vintage",sophisticated:"burgundy",cute:"pink"};
-  const fonts={minimal:"minimal",vintage:"typewriter",sophisticated:"classic",cute:"handwritten"};
-  const waxes={minimal:"gold",vintage:"wine",sophisticated:"gold",cute:"pink"};
-  $("paper").value=papers[name]||"white";
-  $("font").value=fonts[name]||"classic";
-  envColor=papers[name]||"white";
-  $("waxColor").value=waxes[name]||"wine";
-  setSeal(name==="cute"?"flower":"wax",document.querySelector("#sealChoices .choice:nth-child("+(name==="cute"?2:1)+")"));
-  renderSwatches();update();go(2);
-}
-function renderSwatches(){
-  $("envSwatches").innerHTML=colors.map(([id,label,color])=>`<button type="button" class="swatch ${id===envColor?"selected":""}" onclick="chooseEnv('${id}')"><div class="swatch-color" style="background:${color}"></div>${label}</button>`).join("");
-}
-function chooseEnv(id){envColor=id;renderSwatches();update()}
-function setSeal(type,button){
-  sealType=type;
-  document.querySelectorAll("#sealChoices .choice").forEach(b=>b.classList.toggle("selected",b===button));
-  $("waxOptions").classList.toggle("hidden",type!=="wax");
-  $("flowerOptions").classList.toggle("hidden",type!=="flower");
-  $("kissOptions").classList.toggle("hidden",type!=="kiss");
-  update();
-}
-function fillPaper(el,prefix){
-  const paper=$("paper").value,font=$("font").value;
-  el.className="paper-sheet "+paper+" "+font;
-  el.classList.toggle("dark",["maroon","teal","chestnut","burgundy","navy","army"].includes(paper));
-  $(prefix+"Title").textContent=$("title").value.trim();
-  $(prefix+"Title").style.display=$("title").value.trim()?"block":"none";
-  $(prefix+"Greeting").textContent="Dear "+($("recipient").value.trim()||"someone special")+",";
-  $(prefix+"Message").textContent=$("message").value||"";
-  $(prefix+"Sender").textContent=$("sender").value.trim()?"With love, "+$("sender").value.trim()+".":"";
-}
-function setWax(el){
-  el.className="wax "+$("waxColor").value;
-  if(sealType==="flower"){el.className="wax flower";el.textContent=$("flower").value;el.style.color=""}
-  else if(sealType==="kiss"){el.className="wax kiss";el.textContent="💋";el.style.color=$("kissColor").value}
-  else{el.textContent=$("initials").value.trim().toUpperCase()||"♥";el.style.color=""}
-}
-function updateEnvelope(id,waxId){
-  const env=$(id);
-  env.className="envelope "+envColor+"-env";
-  env.style.borderRadius=$("envelopeStyle").value==="floral"?"12px":"0";
-  env.style.boxShadow=$("envelopeStyle").value==="square"?"none":"0 8px 18px #49351b20";
-  setWax($(waxId));
-}
-function update(){
-  fillPaper($("paperPreview"),"pv");
-  fillPaper($("paperPreview2"),"p2");
-  fillPaper($("finalPaper"),"f");
-  fillPaper($("recipientPaper"),"r");
-  updateEnvelope("envPreview","waxPreview");
-  updateEnvelope("finalEnv","finalWax");
-  setWax($("recipientWax"));
-}
-function startDelivery(){
-  $("deliveryScene").classList.remove("hidden","zoom");
-  $("deliveryPostman").classList.remove("walk");
-  $("deliveryNote").classList.remove("delivered");
-  $("deliveryFlag").style.transform="rotate(0deg)";
-  $("deliveryMessage").classList.remove("hidden");
-  $("mailboxAction").classList.add("hidden");
-  $("envelopeReveal").classList.add("hidden");
-  $("recipientLetter").classList.add("hidden");
-  $("recipientEnvelope").classList.remove("opened");
-  void $("deliveryPostman").offsetWidth;
-  $("deliveryPostman").classList.add("walk");
-  setTimeout(()=>{$("deliveryNote").classList.add("delivered");$("deliveryFlag").style.transform="rotate(90deg)"},1900);
-  setTimeout(()=>{$("mailboxAction").classList.remove("hidden")},3200);
-}
-function zoomToEnvelope(){
-  $("deliveryScene").classList.add("zoom");
-  setTimeout(()=>{
-    $("deliveryScene").classList.add("hidden");
-    $("deliveryMessage").classList.add("hidden");
-    $("mailboxAction").classList.add("hidden");
-    $("envelopeReveal").classList.remove("hidden");
-    const source=$("finalEnv");
-    $("recipientEnvelope").style.background=getComputedStyle(source).backgroundColor;
-    $("recipientEnvelope").style.backgroundImage=getComputedStyle(source).backgroundImage;
-    $("recipientEnvelope").style.borderRadius=source.style.borderRadius;
-    const srcWax=$("finalWax"),dstWax=$("recipientWax");
-    dstWax.className=srcWax.className;
-    dstWax.textContent=srcWax.textContent;
-    dstWax.style.color=srcWax.style.color;
-  },750);
-}
-function openRecipientLetter(){
-  $("recipientEnvelope").classList.add("opened");
-  setTimeout(()=>{
-    $("envelopeReveal").classList.add("hidden");
-    $("recipientLetter").classList.remove("hidden");
-    fillPaper($("recipientPaper"),"r");
-  },850);
-}
-function resetDelivery(){
-  $("deliveryScene").classList.remove("hidden","zoom");
-  startDelivery();
-}
-renderSwatches();
-update();
-</script>
+            ['home', 'send', 'sent', 'browse', 'about'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+
+            // Update active nav link style
+            document.getElementById('nav-browse').classList.remove('text-stone-900', 'font-medium');
+            document.getElementById('nav-about').classList.remove('text-stone-900', 'font-medium');
+            if (viewName === 'browse') {
+                document.getElementById('nav-browse').classList.add('text-stone-900', 'font-medium');
+                renderArchive();
+            } else if (viewName === 'about') {
+                document.getElementById('nav-about').classList.add('text-stone-900', 'font-medium');
+            }
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewName === 'browse' && focusSearch) {
+                setTimeout(() => {
+                    document.getElementById('browse-search-input').focus();
+                }, 150);
+            }
+        }
+
+        // ==================== ANONYMOUS MODAL BEFORE /send ====================
+        function initiateLeaveASong() {
+            document.getElementById('anon-modal').classList.remove('hidden');
+        }
+
+        function closeAnonModal() {
+            document.getElementById('anon-modal').classList.add('hidden');
+        }
+
+        function proceedToSendForm() {
+            closeAnonModal();
+            switchView('send');
+        }
+
+        function resetAndSendAnother() {
+            document.getElementById('send-note-form').reset();
+            clearSelectedSong();
+            document.getElementById('char-counter').textContent = '0 / 450';
+            switchView('send');
+        }
+
+        // ==================== TRACK SEARCH (iTunes API) ====================
+        function handleSongSearch(query) {
+            clearTimeout(searchDebounce);
+            const dropdown = document.getElementById('song-results-dropdown');
+            const spinner = document.getElementById('song-search-spinner');
+
+            if (!query || query.trim().length < 2) {
+                dropdown.classList.add('hidden');
+                spinner.classList.add('hidden');
+                return;
+            }
+
+            spinner.classList.remove('hidden');
+
+            searchDebounce = setTimeout(async () => {
+                try {
+                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query.trim())}&entity=song&limit=6`);
+                    const data = await res.json();
+                    spinner.classList.add('hidden');
+
+                    if (data.results && data.results.length > 0) {
+                        const tracks = data.results.map(item => ({
+                            title: item.trackName,
+                            artist: item.artistName,
+                            cover: item.artworkUrl100.replace('100x100bb', '200x200bb'),
+                            previewUrl: item.previewUrl || ''
+                        }));
+                        renderSongDropdown(tracks);
+                    } else {
+                        const matches = FALLBACK_SONGS.filter(s =>
+                            s.title.toLowerCase().includes(query.toLowerCase()) ||
+                            s.artist.toLowerCase().includes(query.toLowerCase())
+                        );
+                        renderSongDropdown(matches);
+                    }
+                } catch (err) {
+                    spinner.classList.add('hidden');
+                    const matches = FALLBACK_SONGS.filter(s =>
+                        s.title.toLowerCase().includes(query.toLowerCase()) ||
+                        s.artist.toLowerCase().includes(query.toLowerCase())
+                    );
+                    renderSongDropdown(matches.length ? matches : FALLBACK_SONGS);
+                }
+            }, 300);
+        }
+
+        function renderSongDropdown(tracks) {
+            const dropdown = document.getElementById('song-results-dropdown');
+            if (!tracks || tracks.length === 0) {
+                dropdown.innerHTML = `<div class="p-4 text-xs text-stone-500 text-center">No tracks found. Try another search.</div>`;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            dropdown.innerHTML = tracks.map(track => `
+                <button type="button" onclick='selectTrack(${JSON.stringify(track).replace(/'/g, "&#39;")})' class="w-full p-3 hover:bg-stone-50 flex items-center gap-3 text-left transition-colors">
+                    <img src="${track.cover}" onerror="this.src='https://placehold.co/100x100/292524/faf8f5?text=♪'" alt="Cover" class="w-9 h-9 rounded-lg object-cover bg-stone-200 flex-shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs sm:text-sm font-medium text-stone-900 truncate">${escapeHtml(track.title)}</p>
+                        <p class="text-xs text-stone-500 truncate">${escapeHtml(track.artist)}</p>
+                    </div>
+                </button>
+            `).join('');
+
+            dropdown.classList.remove('hidden');
+        }
+
+        function selectTrack(track) {
+            selectedTrack = track;
+            document.getElementById('selected-song-cover').src = track.cover;
+            document.getElementById('selected-song-title').textContent = track.title;
+            document.getElementById('selected-song-artist').textContent = track.artist;
+
+            document.getElementById('selected-song-box').classList.remove('hidden');
+            document.getElementById('song-search-wrapper').classList.add('hidden');
+            document.getElementById('song-results-dropdown').classList.add('hidden');
+        }
+
+        function clearSelectedSong() {
+            selectedTrack = null;
+            document.getElementById('selected-song-box').classList.add('hidden');
+            document.getElementById('song-search-wrapper').classList.remove('hidden');
+            document.getElementById('song-search-input').value = '';
+        }
+
+        function updateCharCount(textarea) {
+            document.getElementById('char-counter').textContent = `${textarea.value.length} / 450`;
+        }
+
+        // ==================== FORM SUBMIT -> /sent CONFIRMATION ====================
+        function handleNoteSubmit(e) {
+            e.preventDefault();
+
+            const recipient = document.getElementById('input-recipient').value.trim();
+            const message = document.getElementById('input-message').value.trim();
+            const rawSignature = document.getElementById('input-signature').value.trim();
+            const signature = rawSignature ? rawSignature : 'anonymous';
+
+            if (!selectedTrack) {
+                showToast('Please pick a track first.');
+                document.getElementById('song-search-input').focus();
+                return;
+            }
+
+            if (!recipient || !message) {
+                showToast('Please enter a recipient and your message.');
+                return;
+            }
+
+            const newNote = {
+                id: Date.now().toString(),
+                recipient: recipient,
+                timeAgo: 'just now',
+                songTitle: selectedTrack.title,
+                artist: selectedTrack.artist,
+                cover: selectedTrack.cover,
+                previewUrl: selectedTrack.previewUrl,
+                message: message,
+                signature: signature
+            };
+
+            archiveNotes.unshift(newNote);
+
+            // Reset form fields
+            document.getElementById('send-note-form').reset();
+            clearSelectedSong();
+            document.getElementById('char-counter').textContent = '0 / 450';
+
+            // Populate Confirmation State (/sent)
+            document.getElementById('sent-recipient-name').textContent = recipient;
+            switchView('sent');
+        }
+
+        // ==================== ARCHIVE BROWSE & SEARCH ====================
+        function filterArchive() {
+            const input = document.getElementById('browse-search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (input.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderArchive();
+        }
+
+        function clearArchiveSearch() {
+            document.getElementById('browse-search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderArchive();
+        }
+
+        function renderArchive() {
+            const grid = document.getElementById('archive-grid');
+            const emptyState = document.getElementById('archive-empty-state');
+            const rawQuery = document.getElementById('browse-search-input').value.trim();
+            const query = rawQuery.toLowerCase();
+
+            const filtered = archiveNotes.filter(note =>
+                note.recipient.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('empty-searched-name').textContent = rawQuery;
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(note => {
+                const isPlaying = currentlyPlayingId === note.id;
+                return `
+                    <article onclick="openDetailModal('${note.id}')" class="letter-card cursor-pointer bg-white rounded-3xl border border-stone-200/85 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <!-- Top: To: [Recipient Name] • 2h ago -->
+                            <div class="flex items-center justify-between gap-2 text-xs text-stone-400 mb-3">
+                                <span class="text-stone-900 font-medium text-sm truncate">To: ${escapeHtml(note.recipient)}</span>
+                                <span class="flex-shrink-0">• ${escapeHtml(note.timeAgo)}</span>
+                            </div>
+
+                            <!-- Track: ♪ [Song Title] — [Artist] -->
+                            <div onclick="event.stopPropagation(); toggleNoteAudio('${note.id}')" class="p-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200/75 text-stone-900 flex items-center justify-between gap-2.5 mb-4 transition-colors">
+                                <p class="text-xs font-medium truncate">
+                                    ♪ ${escapeHtml(note.songTitle)} — <span class="text-stone-500 font-normal">${escapeHtml(note.artist)}</span>
+                                </p>
+                                <button type="button" aria-label="Play preview" class="w-7 h-7 rounded-full bg-stone-900 text-white flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-3 h-3 fill-current ${isPlaying ? '' : 'ml-0.5'}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Message: "[Message text]" -->
+                            <p class="text-sm text-stone-700 leading-relaxed line-clamp-4 mb-5">
+                                "${escapeHtml(note.message)}"
+                            </p>
+                        </div>
+
+                        <!-- Bottom Signature: — [Signature] -->
+                        <div class="pt-3 border-t border-stone-100 text-right">
+                            <span class="text-xs text-stone-500 italic">— ${escapeHtml(note.signature)}</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==================== DETAIL MODAL & AUDIO ====================
+        function openDetailModal(id) {
+            const note = archiveNotes.find(n => n.id === id);
+            if (!note) return;
+
+            activeDetailNote = note;
+            document.getElementById('detail-recipient').textContent = note.recipient;
+            document.getElementById('detail-time').textContent = note.timeAgo;
+            document.getElementById('detail-cover').src = note.cover;
+            document.getElementById('detail-track').textContent = `♪ ${note.songTitle} — ${note.artist}`;
+            document.getElementById('detail-message').textContent = `"${note.message}"`;
+            document.getElementById('detail-signature').textContent = `— ${note.signature}`;
+
+            updateDetailPlayButton();
+            document.getElementById('note-detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('note-detail-modal').classList.add('hidden');
+            activeDetailNote = null;
+        }
+
+        function toggleNoteAudio(id) {
+            const note = archiveNotes.find(n => n.id === id);
+            if (!note) return;
+
+            if (currentlyPlayingId === id) {
+                stopAudio();
+            } else {
+                playNoteAudio(note);
+            }
+        }
+
+        function toggleDetailAudio() {
+            if (!activeDetailNote) return;
+            toggleNoteAudio(activeDetailNote.id);
+            updateDetailPlayButton();
+        }
+
+        function playNoteAudio(note) {
+            if (!note.previewUrl) {
+                showToast(`No 30s preview available for "${note.songTitle}".`);
+                return;
+            }
+
+            audioPlayer.src = note.previewUrl;
+            audioPlayer.play().then(() => {
+                currentlyPlayingId = note.id;
+                renderArchive();
+                updateDetailPlayButton();
+            }).catch(() => {
+                showToast('Tap again to play audio preview.');
+            });
+        }
+
+        function stopAudio() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            currentlyPlayingId = null;
+            renderArchive();
+            updateDetailPlayButton();
+        }
+
+        audioPlayer.addEventListener('ended', () => {
+            stopAudio();
+        });
+
+        function updateDetailPlayButton() {
+            const btn = document.getElementById('detail-play-btn');
+            if (!btn || !activeDetailNote) return;
+            const isPlaying = currentlyPlayingId === activeDetailNote.id;
+            btn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current ${isPlaying ? '' : 'ml-0.5'}"></i>`;
+            lucide.createIcons();
+        }
+
+        // ==================== UTILITIES ====================
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = message;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-3');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('song-search-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('song-results-dropdown').classList.add('hidden');
+            }
+        });
+    </script>
 </body>
 </html>
