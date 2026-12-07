@@ -6,10 +6,10 @@
     <title>heylisten — some things are easier to say with a song.</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter, Instrument Serif, Caveat -->
+    <!-- Google Fonts: Inter, Fraunces, Fredoka, Caveat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -19,13 +19,15 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Instrument Serif', 'serif'],
+                        serif: ['Fraunces', 'serif'],
+                        display: ['Fredoka', 'sans-serif'],
                         handwriting: ['Caveat', 'cursive'],
                     },
                     colors: {
-                        paper: '#FAF8F5',
-                        ink: '#1C1917',
-                        subtle: '#78716C',
+                        pistachio: '#B9C255',
+                        frost: '#E6F1FA',
+                        iced: '#5798D7',
+                        ink: '#1E293B',
                     }
                 }
             }
@@ -33,22 +35,40 @@
     </script>
     <style>
         body {
-            background-color: #FAF8F5;
-            color: #1C1917;
+            background-color: #E6F1FA;
+            color: #1E293B;
             overflow-x: hidden;
         }
-        .letter-card {
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        .marker-highlight {
+            background: linear-gradient(120deg, rgba(185, 194, 85, 0.55) 0%, rgba(185, 194, 85, 0.55) 100%);
+            padding: 0.04em 0.32em;
+            border-radius: 0.5rem;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
         }
-        .letter-card:hover {
+        .marker-frost-highlight {
+            background: linear-gradient(120deg, rgba(87, 152, 215, 0.25) 0%, rgba(87, 152, 215, 0.25) 100%);
+            padding: 0.04em 0.3em;
+            border-radius: 0.45rem;
+        }
+        .editorial-frame {
+            background-color: #FFFFFF;
+            border: 2px solid #1E293B;
+            box-shadow: 0 10px 0 rgba(87, 152, 215, 0.28);
+        }
+        .bubble-card {
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+            border: 2px solid #1E293B;
+            box-shadow: 0 6px 0 rgba(87, 152, 215, 0.32);
+        }
+        .bubble-card:hover {
             transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(87, 152, 215, 0.42);
         }
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .animate-spin-slow {
-            animation: spin-slow 8s linear infinite;
+        .blurred-message-text {
+            filter: blur(6px);
+            user-select: none;
+            transition: filter 0.25s ease;
         }
         .custom-scroll::-webkit-scrollbar {
             width: 6px;
@@ -57,32 +77,33 @@
             background: transparent;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: #D6D3D1;
+            background: #5798D7;
             border-radius: 9999px;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-stone-800 selection:text-stone-100">
+<body class="min-h-screen flex flex-col selection:bg-[#B9C255] selection:text-[#1E293B]">
 
     <!-- ==================== NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80">
+    <header class="sticky top-0 z-40 bg-[#E6F1FA]/95 backdrop-blur-md border-b-2 border-[#1E293B]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <!-- Logo: heylisten -->
-            <button onclick="switchView('home')" class="text-left focus:outline-none group">
-                <span class="font-serif text-2xl sm:text-3xl tracking-tight text-stone-900 lowercase group-hover:opacity-75 transition-opacity">heylisten</span>
+            <button onclick="switchView('home')" class="text-left focus:outline-none group flex items-center gap-2">
+                <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#1E293B] lowercase group-hover:text-[#5798D7] transition-colors">heylisten</span>
+                <span class="hidden sm:inline-block w-2.5 h-2.5 rounded-full bg-[#B9C255] border border-[#1E293B]"></span>
             </button>
 
             <!-- Nav Links: browse • leave a song • about -->
-            <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-stone-500">
-                <button id="nav-browse" onclick="switchView('browse')" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1">
+            <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-[#1E293B]/75">
+                <button id="nav-browse" onclick="switchView('browse')" class="hover:text-[#1E293B] transition-colors lowercase px-2 py-1 rounded-full">
                     browse
                 </button>
-                <span class="text-stone-300 select-none">•</span>
-                <button id="nav-send" onclick="initiateLeaveASong()" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1 font-medium text-stone-800">
+                <span class="text-[#5798D7] select-none font-bold">•</span>
+                <button id="nav-send" onclick="initiateLeaveASong()" class="hover:bg-[#A5AE44] transition-colors lowercase px-3 py-1.5 rounded-full font-semibold bg-[#B9C255] text-[#1E293B] border border-[#1E293B]">
                     leave a song
                 </button>
-                <span class="text-stone-300 select-none">•</span>
-                <button id="nav-about" onclick="switchView('about')" class="hover:text-stone-900 transition-colors lowercase px-1.5 py-1">
+                <span class="text-[#5798D7] select-none font-bold">•</span>
+                <button id="nav-about" onclick="switchView('about')" class="hover:text-[#1E293B] transition-colors lowercase px-2 py-1 rounded-full">
                     about
                 </button>
             </nav>
@@ -93,62 +114,70 @@
     <main class="flex-grow">
 
         <!-- 1. HOMEPAGE (/) -->
-        <section id="view-home" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <section id="view-home" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
             <!-- Hero -->
-            <div class="text-center max-w-2xl mx-auto space-y-6">
-                <h1 class="font-serif text-4xl sm:text-6xl text-stone-900 tracking-tight leading-[1.08]">
-                    Words you couldn't say out loud, paired with a song.
+            <div class="editorial-frame rounded-[2rem] p-7 sm:p-12 text-center space-y-6 relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E6F1FA] border border-[#1E293B] text-xs font-semibold text-[#1E293B]">
+                    <span class="font-display">anonymous song letters</span>
+                </div>
+
+                <h1 class="font-serif font-bold text-4xl sm:text-6xl text-[#1E293B] tracking-tight leading-[1.1]">
+                    Words you couldn't say <span class="marker-highlight font-display font-bold italic">out loud</span>, paired with a <span class="marker-frost-highlight font-serif italic">song</span>.
                 </h1>
 
-                <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-normal">
+                <p class="text-[#1E293B]/80 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-sans">
                     Send a letter attached to a track, or search your name to see what someone left for you.
                 </p>
 
                 <!-- Hero Buttons: [ Leave a Song ] • [ Search Your Name ] -->
                 <div class="pt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                    <button onclick="initiateLeaveASong()" class="px-6 py-3 rounded-2xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-all shadow-sm">
+                    <button onclick="initiateLeaveASong()" class="px-6 py-3 rounded-2xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] font-display font-semibold text-sm sm:text-base hover:bg-[#AAB347] transition-all shadow-[0_4px_0_#1E293B] active:translate-y-0.5">
                         Leave a Song
                     </button>
-                    <span class="text-stone-300 hidden sm:inline select-none">•</span>
-                    <button onclick="switchView('browse', true)" class="px-6 py-3 rounded-2xl bg-white border border-stone-200/90 text-stone-800 text-sm font-medium hover:bg-stone-100/70 transition-all">
+                    <span class="text-[#5798D7] hidden sm:inline select-none font-bold">•</span>
+                    <button onclick="switchView('browse', true)" class="px-6 py-3 rounded-2xl bg-[#E6F1FA] border-2 border-[#1E293B] text-[#1E293B] font-display font-semibold text-sm sm:text-base hover:bg-[#5798D7] hover:text-white transition-all shadow-[0_4px_0_#1E293B] active:translate-y-0.5">
                         Search Your Name
                     </button>
                 </div>
             </div>
 
             <!-- Two Feature Cards -->
-            <div class="mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Card 1 — Send a Track -->
-                <div class="bg-white rounded-3xl border border-stone-200/80 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div class="editorial-frame rounded-[1.75rem] p-7 sm:p-8 flex flex-col justify-between bg-white">
                     <div class="space-y-3">
-                        <div class="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-2xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center">
                             <i data-lucide="music" class="w-4 h-4"></i>
                         </div>
-                        <h2 class="font-serif text-2xl sm:text-3xl text-stone-900">Send a Track</h2>
-                        <p class="text-sm text-stone-600 leading-relaxed">
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
+                            <span class="marker-highlight">Send a Track</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed font-sans">
                             Pick a song that says what you mean, write a message to go with it, and leave it in the archive.
                         </p>
                     </div>
                     <div class="pt-6">
-                        <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                        <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-[#5798D7] border-2 border-[#1E293B] text-white font-display font-semibold text-xs sm:text-sm hover:bg-[#4686C6] transition-colors shadow-[0_3px_0_#1E293B]">
                             Write a Message
                         </button>
                     </div>
                 </div>
 
                 <!-- Card 2 — Check for Your Name -->
-                <div class="bg-white rounded-3xl border border-stone-200/80 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                <div class="editorial-frame rounded-[1.75rem] p-7 sm:p-8 flex flex-col justify-between bg-white">
                     <div class="space-y-3">
-                        <div class="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-2xl bg-[#E6F1FA] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center">
                             <i data-lucide="search" class="w-4 h-4"></i>
                         </div>
-                        <h2 class="font-serif text-2xl sm:text-3xl text-stone-900">Check for Your Name</h2>
-                        <p class="text-sm text-stone-600 leading-relaxed">
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
+                            <span class="marker-frost-highlight">Check for Your Name</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed font-sans">
                             Someone might have left a song waiting for you. Look up your name to read the notes dedicated to you.
                         </p>
                     </div>
                     <div class="pt-6">
-                        <button onclick="switchView('browse', true)" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-900 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                        <button onclick="switchView('browse', true)" class="px-5 py-2.5 rounded-xl bg-[#E6F1FA] border-2 border-[#1E293B] text-[#1E293B] hover:bg-[#B9C255] font-display font-semibold text-xs sm:text-sm transition-colors shadow-[0_3px_0_#1E293B]">
                             Browse Messages
                         </button>
                     </div>
@@ -157,26 +186,28 @@
         </section>
 
         <!-- 2. SUBMIT FORM (/send) -->
-        <section id="view-send" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-            <div class="mb-6 flex items-center justify-between">
-                <button onclick="switchView('home')" class="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1.5 transition-colors">
+        <section id="view-send" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+            <div class="mb-5 flex items-center justify-between">
+                <button onclick="switchView('home')" class="text-xs font-medium text-[#1E293B] hover:text-[#5798D7] flex items-center gap-1.5 transition-colors">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                     <span>back</span>
                 </button>
-                <span class="text-[11px] text-stone-500 bg-stone-200/60 px-2.5 py-1 rounded-full">
+                <span class="text-[11px] font-semibold text-[#1E293B] bg-[#B9C255] border border-[#1E293B] px-3 py-1 rounded-full">
                     sending anonymously
                 </span>
             </div>
 
-            <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 sm:p-8">
+            <div class="editorial-frame rounded-[2rem] p-6 sm:p-8">
                 <!-- Header: leave a song -->
-                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 lowercase mb-6">leave a song</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] lowercase mb-6">
+                    <span class="marker-highlight">leave a song</span>
+                </h2>
 
                 <form id="send-note-form" onsubmit="handleNoteSubmit(event)" class="space-y-5">
                     
                     <!-- Recipient Input -->
                     <div>
-                        <label for="input-recipient" class="block text-xs font-medium text-stone-700 mb-1.5">
+                        <label for="input-recipient" class="block text-xs font-bold uppercase tracking-wider text-[#1E293B] mb-1.5">
                             Who is this for?
                         </label>
                         <input 
@@ -185,26 +216,26 @@
                             required
                             maxlength="35"
                             placeholder="First name, nickname, or initials" 
-                            class="w-full px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                            class="w-full px-4 py-3 rounded-2xl bg-[#E6F1FA]/60 border-2 border-[#1E293B] text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all"
                         >
                     </div>
 
                     <!-- Song Input -->
                     <div>
-                        <label class="block text-xs font-medium text-stone-700 mb-1.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#1E293B] mb-1.5">
                             Pick a track
                         </label>
                         
                         <!-- Selected Track Display -->
-                        <div id="selected-song-box" class="hidden p-3 rounded-2xl bg-stone-900 text-white flex items-center justify-between gap-3">
+                        <div id="selected-song-box" class="hidden p-3 rounded-2xl bg-[#5798D7] border-2 border-[#1E293B] text-white flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0">
-                                <img id="selected-song-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-stone-800 flex-shrink-0">
+                                <img id="selected-song-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-[#1E293B] border border-[#1E293B] flex-shrink-0">
                                 <div class="min-w-0">
-                                    <p id="selected-song-title" class="text-xs sm:text-sm font-medium truncate">Song Title</p>
-                                    <p id="selected-song-artist" class="text-[11px] text-stone-400 truncate">Artist</p>
+                                    <p id="selected-song-title" class="text-xs sm:text-sm font-semibold truncate">Song Title</p>
+                                    <p id="selected-song-artist" class="text-[11px] text-white/85 truncate">Artist</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="clearSelectedSong()" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[11px] text-stone-300 flex-shrink-0 transition-colors">
+                            <button type="button" onclick="clearSelectedSong()" class="px-2.5 py-1 rounded-lg bg-white text-[#1E293B] border border-[#1E293B] hover:bg-[#B9C255] text-[11px] font-semibold flex-shrink-0 transition-colors">
                                 Change
                             </button>
                         </div>
@@ -212,22 +243,22 @@
                         <!-- Search Track Input -->
                         <div id="song-search-wrapper" class="relative">
                             <div class="relative flex items-center">
-                                <i data-lucide="music" class="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none"></i>
+                                <i data-lucide="music" class="w-4 h-4 text-[#5798D7] absolute left-3.5 pointer-events-none"></i>
                                 <input 
                                     type="text" 
                                     id="song-search-input"
                                     oninput="handleSongSearch(this.value)"
                                     placeholder="Search song title or artist..." 
                                     autocomplete="off"
-                                    class="w-full pl-10 pr-10 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                                    class="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#E6F1FA]/60 border-2 border-[#1E293B] text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all"
                                 >
                                 <div id="song-search-spinner" class="hidden absolute right-3.5">
-                                    <div class="w-4 h-4 border-2 border-stone-300 border-t-stone-800 rounded-full animate-spin"></div>
+                                    <div class="w-4 h-4 border-2 border-[#5798D7]/30 border-t-[#5798D7] rounded-full animate-spin"></div>
                                 </div>
                             </div>
 
                             <!-- Dropdown Results -->
-                            <div id="song-results-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl border border-stone-200 shadow-xl max-h-60 overflow-y-auto custom-scroll divide-y divide-stone-100">
+                            <div id="song-results-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white rounded-2xl border-2 border-[#1E293B] shadow-xl max-h-60 overflow-y-auto custom-scroll divide-y divide-[#E6F1FA]">
                             </div>
                         </div>
                     </div>
@@ -235,10 +266,10 @@
                     <!-- Message Box -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label for="input-message" class="block text-xs font-medium text-stone-700">
+                            <label for="input-message" class="block text-xs font-bold uppercase tracking-wider text-[#1E293B]">
                                 Your message
                             </label>
-                            <span id="char-counter" class="text-[11px] text-stone-400">0 / 450</span>
+                            <span id="char-counter" class="text-[11px] font-medium text-[#1E293B]/60">0 / 450</span>
                         </div>
                         <textarea 
                             id="input-message"
@@ -247,27 +278,27 @@
                             maxlength="450"
                             oninput="updateCharCount(this)"
                             placeholder="Say whatever you’ve been holding onto..." 
-                            class="w-full p-4 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 leading-relaxed placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all resize-none"
+                            class="w-full p-4 rounded-2xl bg-[#E6F1FA]/60 border-2 border-[#1E293B] text-sm text-[#1E293B] leading-relaxed placeholder:text-[#1E293B]/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all resize-none"
                         ></textarea>
                     </div>
 
                     <!-- Signature Input -->
                     <div>
-                        <label for="input-signature" class="block text-xs font-medium text-stone-700 mb-1.5">
-                            From <span class="text-stone-400 font-normal">(optional)</span>
+                        <label for="input-signature" class="block text-xs font-bold uppercase tracking-wider text-[#1E293B] mb-1.5">
+                            From <span class="text-[#1E293B]/55 font-normal lowercase">(optional)</span>
                         </label>
                         <input 
                             type="text" 
                             id="input-signature"
                             maxlength="30"
                             placeholder="Your name, initials, or leave blank" 
-                            class="w-full px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                            class="w-full px-4 py-3 rounded-2xl bg-[#E6F1FA]/60 border-2 border-[#1E293B] text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all"
                         >
                     </div>
 
                     <!-- Submit Button: [ Send Note ] -->
                     <div class="pt-2">
-                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-all shadow-sm">
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] font-display font-bold text-sm sm:text-base hover:bg-[#AAB347] transition-all shadow-[0_4px_0_#1E293B] active:translate-y-0.5">
                             Send Note
                         </button>
                     </div>
@@ -276,27 +307,29 @@
         </section>
 
         <!-- 3. CONFIRMATION STATE (/sent) -->
-        <section id="view-sent" class="hidden max-w-lg mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
-            <div class="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-10 shadow-sm space-y-5">
-                <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-800 flex items-center justify-center mx-auto">
+        <section id="view-sent" class="hidden max-w-lg mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+            <div class="editorial-frame rounded-[2rem] p-8 sm:p-10 space-y-5">
+                <div class="w-12 h-12 rounded-2xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center mx-auto">
                     <i data-lucide="check" class="w-5 h-5"></i>
                 </div>
                 
                 <!-- Header: Left in the archive. -->
-                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900">Left in the archive.</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B]">
+                    <span class="marker-highlight">Left in the archive.</span>
+                </h2>
                 
                 <!-- Body: Your song and message for [Name] are now in the archive. Now it's just waiting to be found. -->
-                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
-                    Your song and message for <span id="sent-recipient-name" class="font-medium text-stone-900">[Name]</span> are now in the archive. Now it's just waiting to be found.
+                <p class="text-sm sm:text-base text-[#1E293B]/80 leading-relaxed">
+                    Your song and message for <span id="sent-recipient-name" class="font-bold text-[#1E293B] underline decoration-[#5798D7] decoration-2 underline-offset-4">[Name]</span> are now in the archive. Now it's just waiting to be found.
                 </p>
 
                 <!-- Buttons: [ Send Another ] • [ Browse Archive ] -->
                 <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="resetAndSendAnother()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                    <button onclick="resetAndSendAnother()" class="px-5 py-2.5 rounded-xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] font-display font-semibold text-xs sm:text-sm hover:bg-[#AAB347] transition-colors shadow-[0_3px_0_#1E293B]">
                         Send Another
                     </button>
-                    <span class="text-stone-300 select-none">•</span>
-                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                    <span class="text-[#5798D7] select-none font-bold">•</span>
+                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-[#E6F1FA] border-2 border-[#1E293B] text-[#1E293B] hover:bg-[#5798D7] hover:text-white font-display font-semibold text-xs sm:text-sm transition-colors shadow-[0_3px_0_#1E293B]">
                         Browse Archive
                     </button>
                 </div>
@@ -304,59 +337,66 @@
         </section>
 
         <!-- 4. BROWSE & SEARCH (/browse) -->
-        <section id="view-browse" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <section id="view-browse" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
             <div class="max-w-xl mx-auto text-center space-y-4 mb-10">
                 <!-- Header: the archive -->
-                <h2 class="font-serif text-4xl sm:text-5xl text-stone-900 lowercase">the archive</h2>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-[#1E293B] lowercase">
+                    <span class="marker-highlight">the archive</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#1E293B]/75 font-medium">
+                    Messages are blurred until you click a bubble to read it in full.
+                </p>
                 
                 <!-- Search Input: Search a name... -->
-                <div class="relative flex items-center pt-2">
-                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-4 pointer-events-none"></i>
+                <div class="relative flex items-center pt-1">
+                    <i data-lucide="search" class="w-4 h-4 text-[#5798D7] absolute left-4 pointer-events-none"></i>
                     <input 
                         type="text" 
                         id="browse-search-input"
                         oninput="filterArchive()"
                         placeholder="Search a name..." 
-                        class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-stone-200/90 shadow-sm text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900/10 focus:border-stone-400 transition-all"
+                        class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[0_4px_0_rgba(87,152,215,0.3)] text-sm text-[#1E293B] placeholder:text-[#1E293B]/45 focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all"
                     >
-                    <button id="clear-search-btn" onclick="clearArchiveSearch()" class="hidden absolute right-3.5 text-stone-400 hover:text-stone-700 p-1">
+                    <button id="clear-search-btn" onclick="clearArchiveSearch()" class="hidden absolute right-3.5 text-[#1E293B]/60 hover:text-[#1E293B] p-1">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Archive Cards Grid -->
-            <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Archive Message Bubbles Grid -->
+            <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Populated via JS -->
             </div>
 
             <!-- Empty Search State: Nothing under "[Searched Name]" yet. → [ Clear Search ] -->
-            <div id="archive-empty-state" class="hidden text-center py-16 px-4 max-w-md mx-auto">
-                <p class="text-sm sm:text-base text-stone-600 mb-4">
-                    Nothing under "<span id="empty-searched-name" class="font-medium text-stone-900"></span>" yet.
+            <div id="archive-empty-state" class="hidden text-center py-16 px-4 max-w-md mx-auto editorial-frame rounded-3xl">
+                <p class="text-sm sm:text-base text-[#1E293B] mb-4">
+                    Nothing under "<span id="empty-searched-name" class="font-bold"></span>" yet.
                 </p>
-                <button onclick="clearArchiveSearch()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-stone-900 hover:underline">
+                <button onclick="clearArchiveSearch()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B9C255] border-2 border-[#1E293B] text-xs sm:text-sm font-display font-semibold text-[#1E293B] hover:bg-[#AAB347] transition-colors">
                     <span>→ Clear Search</span>
                 </button>
             </div>
         </section>
 
         <!-- 5. ABOUT (/about) -->
-        <section id="view-about" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-            <div class="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-10 shadow-sm space-y-5">
+        <section id="view-about" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+            <div class="editorial-frame rounded-[2rem] p-8 sm:p-10 space-y-6">
                 <!-- Header: about heylisten -->
-                <h2 class="font-serif text-3xl sm:text-4xl text-stone-900 lowercase">about heylisten</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1E293B] lowercase">
+                    <span class="marker-highlight">about heylisten</span>
+                </h2>
                 
-                <!-- Exact Body Copy -->
-                <p class="text-stone-600 text-base leading-relaxed">
-                    Sometimes it’s easier to send a song than to explain what you’re feeling. heylisten is a quiet place to leave the things you couldn't say out loud, paired with the track that said it first. No accounts, no likes, no comments.
+                <!-- Body Copy with Font Variety & Highlighted Emphasis -->
+                <p class="text-[#1E293B] text-base sm:text-lg leading-relaxed font-sans">
+                    Sometimes it’s easier to <strong class="font-display font-semibold marker-frost-highlight">send a song</strong> than to explain what you’re feeling. <span class="font-serif font-bold italic text-xl">heylisten</span> is a quiet place to leave the things you couldn't say out loud, paired with the <strong class="font-semibold underline decoration-[#B9C255] decoration-4 underline-offset-2">track that said it first</strong>.
                 </p>
 
-                <div class="pt-3 flex items-center gap-3">
-                    <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium hover:bg-stone-800 transition-colors">
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button onclick="initiateLeaveASong()" class="px-5 py-2.5 rounded-xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] font-display font-semibold text-xs sm:text-sm hover:bg-[#AAB347] transition-colors shadow-[0_3px_0_#1E293B]">
                         Leave a Song
                     </button>
-                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 hover:bg-stone-200/80 text-xs sm:text-sm font-medium transition-colors">
+                    <button onclick="switchView('browse')" class="px-5 py-2.5 rounded-xl bg-[#E6F1FA] border-2 border-[#1E293B] text-[#1E293B] hover:bg-[#5798D7] hover:text-white font-display font-semibold text-xs sm:text-sm transition-colors shadow-[0_3px_0_#1E293B]">
                         Browse Archive
                     </button>
                 </div>
@@ -366,69 +406,70 @@
     </main>
 
     <!-- ==================== ANONYMOUS CONFIRMATION MODAL ==================== -->
-    <!-- Shown when clicking Leave a Song / Create before opening the form -->
-    <div id="anon-modal" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-xl border border-stone-200/80 space-y-4">
-            <div class="w-10 h-10 rounded-2xl bg-stone-100 text-stone-800 flex items-center justify-center">
+    <div id="anon-modal" class="hidden fixed inset-0 z-50 bg-[#1E293B]/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="editorial-frame rounded-[2rem] max-w-sm w-full p-6 sm:p-7 space-y-4">
+            <div class="w-10 h-10 rounded-2xl bg-[#B9C255] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center">
                 <i data-lucide="eye-off" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-stone-900">Sending anonymously</h3>
-            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#1E293B]">
+                <span class="marker-highlight">Sending anonymously</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-[#1E293B]/80 leading-relaxed">
                 No account is needed and your identity stays private. Once left in the archive, anyone searching that name can read your note and listen to the track.
             </p>
             <div class="pt-2 flex items-center gap-2.5">
-                <button onclick="closeAnonModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 text-xs font-medium transition-colors">
+                <button onclick="closeAnonModal()" class="flex-1 py-2.5 rounded-xl bg-[#E6F1FA] border-2 border-[#1E293B] hover:bg-stone-200 text-[#1E293B] font-display font-semibold text-xs transition-colors">
                     Cancel
                 </button>
-                <button onclick="proceedToSendForm()" class="flex-1 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-medium transition-colors">
+                <button onclick="proceedToSendForm()" class="flex-1 py-2.5 rounded-xl bg-[#B9C255] border-2 border-[#1E293B] hover:bg-[#AAB347] text-[#1E293B] font-display font-semibold text-xs transition-colors">
                     Continue
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== FULL NOTE READER MODAL ==================== -->
-    <div id="note-detail-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeDetailModal()">
-        <div class="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative">
-            <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 transition-colors">
+    <!-- ==================== FULL UNBLURRED NOTE READER MODAL ==================== -->
+    <div id="note-detail-modal" class="hidden fixed inset-0 z-50 bg-[#1E293B]/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target === this) closeDetailModal()">
+        <div class="editorial-frame rounded-[2rem] max-w-md w-full p-6 sm:p-8 relative">
+            <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#E6F1FA] border border-[#1E293B] hover:bg-[#B9C255] flex items-center justify-center text-[#1E293B] transition-colors">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
             <!-- Top: To: [Recipient Name] • time -->
-            <div class="flex items-center gap-2 text-xs text-stone-500 mb-4">
-                <span class="font-medium text-stone-900 text-sm">To: <span id="detail-recipient">Name</span></span>
+            <div class="flex items-center gap-2 text-xs text-[#1E293B]/70 mb-4">
+                <span class="font-display font-bold text-[#1E293B] text-base marker-highlight">To: <span id="detail-recipient">Name</span></span>
                 <span>•</span>
-                <span id="detail-time">2h ago</span>
+                <span id="detail-time" class="font-medium">2h ago</span>
             </div>
 
             <!-- Track Bar -->
-            <div class="p-3 rounded-2xl bg-stone-900 text-white flex items-center justify-between gap-3 mb-6">
+            <div class="p-3 rounded-2xl bg-[#5798D7] border-2 border-[#1E293B] text-white flex items-center justify-between gap-3 mb-6">
                 <div class="flex items-center gap-3 min-w-0">
-                    <img id="detail-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-stone-800 flex-shrink-0">
+                    <img id="detail-cover" src="" alt="Cover" class="w-10 h-10 rounded-xl object-cover bg-[#1E293B] border border-[#1E293B] flex-shrink-0">
                     <div class="min-w-0">
-                        <p id="detail-track" class="text-xs sm:text-sm font-medium truncate">♪ Song Title — Artist</p>
+                        <p id="detail-track" class="text-xs sm:text-sm font-semibold truncate">♪ Song Title — Artist</p>
                     </div>
                 </div>
-                <button id="detail-play-btn" onclick="toggleDetailAudio()" class="w-9 h-9 rounded-full bg-white text-stone-900 flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0">
+                <button id="detail-play-btn" onclick="toggleDetailAudio()" class="w-9 h-9 rounded-full bg-[#B9C255] border border-[#1E293B] text-[#1E293B] flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0">
                     <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
                 </button>
             </div>
 
-            <!-- Full Message -->
-            <p id="detail-message" class="text-stone-800 text-base leading-relaxed whitespace-pre-line mb-6">
+            <!-- Full Unblurred Message -->
+            <p id="detail-message" class="text-[#1E293B] font-serif text-lg leading-relaxed whitespace-pre-line mb-6">
                 "Message text"
             </p>
 
             <!-- Bottom Signature -->
-            <div class="pt-4 border-t border-stone-200/70 text-right">
-                <span id="detail-signature" class="text-sm text-stone-600 italic">— anonymous</span>
+            <div class="pt-4 border-t-2 border-[#E6F1FA] text-right">
+                <span id="detail-signature" class="font-handwriting text-xl font-semibold text-[#1E293B]">— anonymous</span>
             </div>
         </div>
     </div>
 
     <!-- Subtle Toast Notification -->
     <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-        <div class="bg-stone-900 text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-medium" id="toast-text">
+        <div class="bg-[#1E293B] text-white border-2 border-[#B9C255] px-4 py-2.5 rounded-full shadow-lg text-xs font-medium" id="toast-text">
             Notice
         </div>
     </div>
@@ -437,10 +478,10 @@
     <audio id="audio-player" preload="none"></audio>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-stone-200/80 py-8 mt-12">
+    <footer class="border-t-2 border-[#1E293B] bg-white/80 py-8 mt-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <p class="text-xs sm:text-sm text-stone-500">
-                <span class="font-serif text-base text-stone-800 lowercase">heylisten</span> — some things are easier to say with a song.
+            <p class="text-xs sm:text-sm text-[#1E293B]/80">
+                <span class="font-display font-bold text-base text-[#1E293B] lowercase marker-highlight">heylisten</span> — some things are easier to say with a song.
             </p>
         </div>
     </footer>
@@ -775,33 +816,39 @@
             grid.innerHTML = filtered.map(note => {
                 const isPlaying = currentlyPlayingId === note.id;
                 return `
-                    <article onclick="openDetailModal('${note.id}')" class="letter-card cursor-pointer bg-white rounded-3xl border border-stone-200/85 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-md">
+                    <article onclick="openDetailModal('${note.id}')" class="bubble-card cursor-pointer bg-white rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between relative">
                         <div>
-                            <!-- Top: To: [Recipient Name] • 2h ago -->
-                            <div class="flex items-center justify-between gap-2 text-xs text-stone-400 mb-3">
-                                <span class="text-stone-900 font-medium text-sm truncate">To: ${escapeHtml(note.recipient)}</span>
-                                <span class="flex-shrink-0">• ${escapeHtml(note.timeAgo)}</span>
+                            <!-- Top: Clear Recipient Name & Time -->
+                            <div class="flex items-center justify-between gap-2 text-xs text-[#1E293B]/65 mb-3">
+                                <span class="font-display font-bold text-[#1E293B] text-base truncate marker-highlight">To: ${escapeHtml(note.recipient)}</span>
+                                <span class="flex-shrink-0 font-medium">${escapeHtml(note.timeAgo)}</span>
                             </div>
 
-                            <!-- Track: ♪ [Song Title] — [Artist] -->
-                            <div onclick="event.stopPropagation(); toggleNoteAudio('${note.id}')" class="p-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200/75 text-stone-900 flex items-center justify-between gap-2.5 mb-4 transition-colors">
-                                <p class="text-xs font-medium truncate">
-                                    ♪ ${escapeHtml(note.songTitle)} — <span class="text-stone-500 font-normal">${escapeHtml(note.artist)}</span>
+                            <!-- Track: Clear Song & Artist with Preview Button -->
+                            <div onclick="event.stopPropagation(); toggleNoteAudio('${note.id}')" class="p-2.5 rounded-2xl bg-[#E6F1FA] border border-[#1E293B] hover:bg-[#B9C255]/50 text-[#1E293B] flex items-center justify-between gap-2.5 mb-4 transition-colors">
+                                <p class="text-xs font-semibold truncate">
+                                    ♪ ${escapeHtml(note.songTitle)} — <span class="font-serif italic font-normal text-[#1E293B]/80">${escapeHtml(note.artist)}</span>
                                 </p>
-                                <button type="button" aria-label="Play preview" class="w-7 h-7 rounded-full bg-stone-900 text-white flex items-center justify-center flex-shrink-0">
+                                <button type="button" aria-label="Play preview" class="w-7 h-7 rounded-full bg-[#5798D7] border border-[#1E293B] text-white flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-3 h-3 fill-current ${isPlaying ? '' : 'ml-0.5'}"></i>
                                 </button>
                             </div>
 
-                            <!-- Message: "[Message text]" -->
-                            <p class="text-sm text-stone-700 leading-relaxed line-clamp-4 mb-5">
-                                "${escapeHtml(note.message)}"
-                            </p>
+                            <!-- Blurred Message Bubble Content (Unblurred in Modal on Click) -->
+                            <div class="relative rounded-2xl bg-[#E6F1FA]/55 border border-[#5798D7]/40 p-3.5 mb-4 overflow-hidden">
+                                <p class="blurred-message-text font-serif text-sm text-[#1E293B] leading-relaxed line-clamp-3">
+                                    "${escapeHtml(note.message)}"
+                                </p>
+                                <div class="mt-2 flex items-center justify-between text-[11px] font-semibold text-[#5798D7]">
+                                    <span>tap bubble to unblur & read</span>
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Bottom Signature: — [Signature] -->
-                        <div class="pt-3 border-t border-stone-100 text-right">
-                            <span class="text-xs text-stone-500 italic">— ${escapeHtml(note.signature)}</span>
+                        <!-- Bottom Blurred Signature Preview -->
+                        <div class="pt-2.5 border-t border-[#E6F1FA] text-right">
+                            <span class="blurred-message-text font-handwriting text-base text-[#1E293B]">— ${escapeHtml(note.signature)}</span>
                         </div>
                     </article>
                 `;
