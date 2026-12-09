@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase client: database connection is configured below. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
     <script>
         tailwind.config = {
@@ -213,6 +215,7 @@
                         <input 
                             type="text" 
                             id="input-recipient"
+                            autocomplete="off"
                             required
                             maxlength="35"
                             placeholder="First name, nickname, or initials" 
@@ -361,6 +364,8 @@
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
+                <p class="text-[11px] sm:text-xs text-[#1E293B]/65 leading-relaxed">Search a recipient nickname to see their letters. Letters are public to anyone who searches that name.</p>
+                <p id="archive-status" class="text-[11px] text-[#5798D7] font-semibold min-h-[1rem]" aria-live="polite"></p>
             </div>
 
             <!-- Archive Message Bubbles Grid -->
@@ -371,7 +376,7 @@
             <!-- Empty Search State: Nothing under "[Searched Name]" yet. → [ Clear Search ] -->
             <div id="archive-empty-state" class="hidden text-center py-16 px-4 max-w-md mx-auto editorial-frame rounded-3xl">
                 <p class="text-sm sm:text-base text-[#1E293B] mb-4">
-                    Nothing under "<span id="empty-searched-name" class="font-bold"></span>" yet.
+                    No letters found for "<span id="empty-searched-name" class="font-bold"></span>" yet.
                 </p>
                 <button onclick="clearArchiveSearch()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B9C255] border-2 border-[#1E293B] text-xs sm:text-sm font-display font-semibold text-[#1E293B] hover:bg-[#AAB347] transition-colors">
                     <span>→ Clear Search</span>
@@ -488,74 +493,7 @@
 
     <script>
         // ==================== DATA & STATE ====================
-        let archiveNotes = [
-            {
-                id: '101',
-                recipient: 'Luna',
-                timeAgo: '2h ago',
-                songTitle: 'Multo',
-                artist: 'Cup of Joe',
-                cover: 'https://placehold.co/200x200/1c1917/faf8f5?text=Multo',
-                previewUrl: '',
-                message: "Every time this plays on my late drive home, I still look over expecting you to hum the chorus. Hope you're doing okay.",
-                signature: 'anonymous'
-            },
-            {
-                id: '102',
-                recipient: 'Gab',
-                timeAgo: '5h ago',
-                songTitle: 'Tadhana',
-                artist: 'Up Dharma Down',
-                cover: 'https://placehold.co/200x200/292524/faf8f5?text=Tadhana',
-                previewUrl: '',
-                message: "Thank you for checking up on me during finals week. You made heavy days feel so much lighter.",
-                signature: 'J.'
-            },
-            {
-                id: '103',
-                recipient: 'Alex',
-                timeAgo: '1d ago',
-                songTitle: 'Sparks',
-                artist: 'Coldplay',
-                cover: 'https://placehold.co/200x200/1e293b/f8fafc?text=Sparks',
-                previewUrl: '',
-                message: "We never really said goodbye, we just stopped talking. If we ever cross paths again, I hope we're both happier.",
-                signature: 'anonymous'
-            },
-            {
-                id: '104',
-                recipient: 'Mika',
-                timeAgo: '2d ago',
-                songTitle: 'Oceans & Engines',
-                artist: 'NIKI',
-                cover: 'https://placehold.co/200x200/0f172a/f8fafc?text=NIKI',
-                previewUrl: '',
-                message: "Saw you laughing with your friends earlier. Didn't want to interrupt your peace, just glad you're smiling.",
-                signature: 'table by the window'
-            },
-            {
-                id: '105',
-                recipient: 'Kai',
-                timeAgo: '3d ago',
-                songTitle: 'Pasilyo',
-                artist: 'SunKissed Lola',
-                cover: 'https://placehold.co/200x200/44403c/faf8f5?text=Pasilyo',
-                previewUrl: '',
-                message: "Still quietly rooting for every single dream you told me about at 2 AM.",
-                signature: 'A.'
-            },
-            {
-                id: '106',
-                recipient: 'Sam',
-                timeAgo: '4d ago',
-                songTitle: 'About You',
-                artist: 'The 1975',
-                cover: 'https://placehold.co/200x200/27272a/fafafa?text=1975',
-                previewUrl: '',
-                message: "Some songs just belong to one person forever. This one is yours.",
-                signature: 'anonymous'
-            }
-        ];
+        let archiveNotes = [];
 
         const FALLBACK_SONGS = [
             { title: 'Multo', artist: 'Cup of Joe', cover: 'https://placehold.co/200x200/1c1917/faf8f5?text=Multo', previewUrl: '' },
@@ -565,6 +503,21 @@
             { title: 'About You', artist: 'The 1975', cover: 'https://placehold.co/200x200/27272a/fafafa?text=1975', previewUrl: '' },
             { title: 'Oceans & Engines', artist: 'NIKI', cover: 'https://placehold.co/200x200/0f172a/f8fafc?text=NIKI', previewUrl: '' }
         ];
+
+        // ==================== SUPABASE CONFIGURATION ====================
+        // Create a Supabase project, run supabase-setup.sql, then paste your
+        // Project URL and anon/public key below. Never use a service_role key here.
+        const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        const supabaseConfigured =
+            SUPABASE_URL.startsWith('https://') &&
+            !SUPABASE_URL.includes('YOUR_SUPABASE') &&
+            SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+        const supabaseClient = supabaseConfigured && window.supabase
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+        let archiveSearchTimer = null;
+        let latestSearchToken = 0;
 
         let selectedTrack = null;
         let activeDetailNote = null;
@@ -576,23 +529,42 @@
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             renderArchive();
-            hydrateSeedPreviews();
+            if (!supabaseClient) {
+                setArchiveStatus('Database setup needed before live letters can appear.');
+            }
         });
 
-        async function hydrateSeedPreviews() {
-            for (let note of archiveNotes) {
-                try {
-                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(note.songTitle + ' ' + note.artist)}&entity=song&limit=1`);
-                    const data = await res.json();
-                    if (data.results && data.results.length > 0) {
-                        note.previewUrl = data.results[0].previewUrl || '';
-                        note.cover = data.results[0].artworkUrl100.replace('100x100bb', '200x200bb');
-                    }
-                } catch (e) {
-                    // Fallback silently
-                }
-            }
-            renderArchive();
+        function setArchiveStatus(message = '') {
+            const status = document.getElementById('archive-status');
+            if (status) status.textContent = message;
+        }
+
+        function formatTimeAgo(value) {
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return '';
+            const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+            if (seconds < 60) return 'just now';
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes}m ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}h ago`;
+            const days = Math.floor(hours / 24);
+            if (days < 7) return `${days}d ago`;
+            return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        }
+
+        function mapDatabaseNote(row) {
+            return {
+                id: row.id,
+                recipient: row.recipient,
+                timeAgo: formatTimeAgo(row.created_at),
+                songTitle: row.song_title,
+                artist: row.artist,
+                cover: row.cover_url || 'https://placehold.co/200x200/E6F1FA/1E293B?text=heylisten',
+                previewUrl: row.preview_url || '',
+                message: row.message,
+                signature: row.signature || 'anonymous'
+            };
         }
 
         // ==================== VIEW NAVIGATION ====================
@@ -734,64 +706,111 @@
         }
 
         // ==================== FORM SUBMIT -> /sent CONFIRMATION ====================
-        function handleNoteSubmit(e) {
+        async function handleNoteSubmit(e) {
             e.preventDefault();
 
             const recipient = document.getElementById('input-recipient').value.trim();
             const message = document.getElementById('input-message').value.trim();
             const rawSignature = document.getElementById('input-signature').value.trim();
-            const signature = rawSignature ? rawSignature : 'anonymous';
+            const signature = rawSignature || 'anonymous';
 
             if (!selectedTrack) {
                 showToast('Please pick a track first.');
                 document.getElementById('song-search-input').focus();
                 return;
             }
-
             if (!recipient || !message) {
                 showToast('Please enter a recipient and your message.');
                 return;
             }
+            if (!supabaseClient) {
+                showToast('The archive is not connected yet. Please try again later.');
+                return;
+            }
 
-            const newNote = {
-                id: Date.now().toString(),
-                recipient: recipient,
-                timeAgo: 'just now',
-                songTitle: selectedTrack.title,
-                artist: selectedTrack.artist,
-                cover: selectedTrack.cover,
-                previewUrl: selectedTrack.previewUrl,
-                message: message,
-                signature: signature
-            };
+            const submitButton = document.querySelector('#send-note-form button[type="submit"]');
+            const originalLabel = submitButton.textContent;
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
 
-            archiveNotes.unshift(newNote);
+            try {
+                const { error } = await supabaseClient.from('letters').insert({
+                    recipient,
+                    song_title: selectedTrack.title,
+                    artist: selectedTrack.artist,
+                    cover_url: selectedTrack.cover,
+                    preview_url: selectedTrack.previewUrl || null,
+                    message,
+                    signature
+                });
+                if (error) throw error;
 
-            // Reset form fields
-            document.getElementById('send-note-form').reset();
-            clearSelectedSong();
-            document.getElementById('char-counter').textContent = '0 / 450';
-
-            // Populate Confirmation State (/sent)
-            document.getElementById('sent-recipient-name').textContent = recipient;
-            switchView('sent');
+                document.getElementById('send-note-form').reset();
+                clearSelectedSong();
+                document.getElementById('char-counter').textContent = '0 / 450';
+                document.getElementById('sent-recipient-name').textContent = recipient;
+                switchView('sent');
+            } catch (error) {
+                console.error('Letter submission failed:', error);
+                showToast('Your letter could not be sent. Please try again.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = originalLabel;
+            }
         }
 
         // ==================== ARCHIVE BROWSE & SEARCH ====================
         function filterArchive() {
             const input = document.getElementById('browse-search-input');
             const clearBtn = document.getElementById('clear-search-btn');
-            if (input.value.trim().length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
+            const query = input.value.trim();
+            clearBtn.classList.toggle('hidden', query.length === 0);
+            clearTimeout(archiveSearchTimer);
+            archiveNotes = [];
             renderArchive();
+
+            if (!query) {
+                setArchiveStatus('Enter a recipient nickname to find their letters.');
+                return;
+            }
+            if (query.length < 2) {
+                setArchiveStatus('Type at least 2 characters to search.');
+                return;
+            }
+            archiveSearchTimer = setTimeout(() => searchLetters(query), 280);
+        }
+
+        async function searchLetters(query) {
+            if (!supabaseClient) {
+                setArchiveStatus('Database setup needed before live search is available.');
+                return;
+            }
+            const token = ++latestSearchToken;
+            setArchiveStatus('Looking through the archive...');
+            try {
+                const { data, error } = await supabaseClient.rpc('search_letters', { search_term: query });
+                if (error) throw error;
+                if (token !== latestSearchToken || document.getElementById('browse-search-input').value.trim() !== query) return;
+                archiveNotes = (data || []).map(mapDatabaseNote);
+                setArchiveStatus(archiveNotes.length ? `${archiveNotes.length} ${archiveNotes.length === 1 ? 'letter' : 'letters'} found.` : '');
+                renderArchive();
+            } catch (error) {
+                console.error('Archive search failed:', error);
+                if (token === latestSearchToken) {
+                    archiveNotes = [];
+                    setArchiveStatus('Could not load the archive. Please try again.');
+                    renderArchive();
+                }
+            }
         }
 
         function clearArchiveSearch() {
+            clearTimeout(archiveSearchTimer);
+            latestSearchToken++;
             document.getElementById('browse-search-input').value = '';
             document.getElementById('clear-search-btn').classList.add('hidden');
+            archiveNotes = [];
+            setArchiveStatus('Enter a recipient nickname to find their letters.');
             renderArchive();
         }
 
@@ -799,61 +818,49 @@
             const grid = document.getElementById('archive-grid');
             const emptyState = document.getElementById('archive-empty-state');
             const rawQuery = document.getElementById('browse-search-input').value.trim();
-            const query = rawQuery.toLowerCase();
 
-            const filtered = archiveNotes.filter(note =>
-                note.recipient.toLowerCase().includes(query)
-            );
-
-            if (filtered.length === 0) {
+            if (archiveNotes.length === 0) {
                 grid.innerHTML = '';
-                document.getElementById('empty-searched-name').textContent = rawQuery;
-                emptyState.classList.remove('hidden');
+                if (rawQuery.length >= 2 && !document.getElementById('archive-status').textContent.includes('Looking')) {
+                    document.getElementById('empty-searched-name').textContent = rawQuery;
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
                 return;
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(note => {
+            grid.innerHTML = archiveNotes.map(note => {
                 const isPlaying = currentlyPlayingId === note.id;
+                const safeId = String(note.id).replace(/[^a-zA-Z0-9-]/g, '');
                 return `
-                    <article onclick="openDetailModal('${note.id}')" class="bubble-card cursor-pointer bg-white rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between relative">
+                    <article onclick="openDetailModal('${safeId}')" class="bubble-card cursor-pointer bg-white rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between relative">
                         <div>
-                            <!-- Top: Clear Recipient Name & Time -->
                             <div class="flex items-center justify-between gap-2 text-xs text-[#1E293B]/65 mb-3">
                                 <span class="font-display font-bold text-[#1E293B] text-base truncate marker-highlight">To: ${escapeHtml(note.recipient)}</span>
                                 <span class="flex-shrink-0 font-medium">${escapeHtml(note.timeAgo)}</span>
                             </div>
-
-                            <!-- Track: Clear Song & Artist with Preview Button -->
-                            <div onclick="event.stopPropagation(); toggleNoteAudio('${note.id}')" class="p-2.5 rounded-2xl bg-[#E6F1FA] border border-[#1E293B] hover:bg-[#B9C255]/50 text-[#1E293B] flex items-center justify-between gap-2.5 mb-4 transition-colors">
-                                <p class="text-xs font-semibold truncate">
-                                    ♪ ${escapeHtml(note.songTitle)} — <span class="font-serif italic font-normal text-[#1E293B]/80">${escapeHtml(note.artist)}</span>
-                                </p>
+                            <div onclick="event.stopPropagation(); toggleNoteAudio('${safeId}')" class="p-2.5 rounded-2xl bg-[#E6F1FA] border border-[#1E293B] hover:bg-[#B9C255]/50 text-[#1E293B] flex items-center justify-between gap-2.5 mb-4 transition-colors">
+                                <p class="text-xs font-semibold truncate">♪ ${escapeHtml(note.songTitle)} — <span class="font-serif italic font-normal text-[#1E293B]/80">${escapeHtml(note.artist)}</span></p>
                                 <button type="button" aria-label="Play preview" class="w-7 h-7 rounded-full bg-[#5798D7] border border-[#1E293B] text-white flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-3 h-3 fill-current ${isPlaying ? '' : 'ml-0.5'}"></i>
                                 </button>
                             </div>
-
-                            <!-- Blurred Message Bubble Content (Unblurred in Modal on Click) -->
                             <div class="relative rounded-2xl bg-[#E6F1FA]/55 border border-[#5798D7]/40 p-3.5 mb-4 overflow-hidden">
-                                <p class="blurred-message-text font-serif text-sm text-[#1E293B] leading-relaxed line-clamp-3">
-                                    "${escapeHtml(note.message)}"
-                                </p>
+                                <p class="blurred-message-text font-serif text-sm text-[#1E293B] leading-relaxed line-clamp-3">"${escapeHtml(note.message)}"</p>
                                 <div class="mt-2 flex items-center justify-between text-[11px] font-semibold text-[#5798D7]">
                                     <span>tap bubble to unblur & read</span>
                                     <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Bottom Blurred Signature Preview -->
                         <div class="pt-2.5 border-t border-[#E6F1FA] text-right">
                             <span class="blurred-message-text font-handwriting text-base text-[#1E293B]">— ${escapeHtml(note.signature)}</span>
                         </div>
                     </article>
                 `;
             }).join('');
-
             lucide.createIcons();
         }
 
