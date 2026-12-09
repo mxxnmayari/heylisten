@@ -272,13 +272,13 @@
                             <label for="input-message" class="block text-xs font-bold uppercase tracking-wider text-[#1E293B]">
                                 Your message
                             </label>
-                            <span id="char-counter" class="text-[11px] font-medium text-[#1E293B]/60">0 / 450</span>
+                            <span id="char-counter" class="text-[11px] font-medium text-[#1E293B]/60">0 / 12000</span>
                         </div>
                         <textarea 
                             id="input-message"
                             required
                             rows="4"
-                            maxlength="450"
+                            maxlength="12000"
                             oninput="updateCharCount(this)"
                             placeholder="Say whatever you’ve been holding onto..." 
                             class="w-full p-4 rounded-2xl bg-[#E6F1FA]/60 border-2 border-[#1E293B] text-sm text-[#1E293B] leading-relaxed placeholder:text-[#1E293B]/45 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5798D7] transition-all resize-none"
@@ -347,7 +347,7 @@
                     <span class="marker-highlight">the archive</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-[#1E293B]/75 font-medium">
-                    Messages are blurred until you click a bubble to read it in full.
+                    Search a recipient nickname to find the letters left for them.
                 </p>
                 
                 <!-- Search Input: Search a name... -->
@@ -461,7 +461,7 @@
             </div>
 
             <!-- Full Unblurred Message -->
-            <p id="detail-message" class="text-[#1E293B] font-serif text-lg leading-relaxed whitespace-pre-line mb-6">
+            <p id="detail-message" class="text-[#1E293B] font-handwriting text-2xl sm:text-3xl leading-snug whitespace-pre-line mb-6">
                 "Message text"
             </p>
 
@@ -528,10 +528,8 @@
         // ==================== INITIALIZATION ====================
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            setArchiveStatus('Enter a recipient nickname to find their letters.');
             renderArchive();
-            if (!supabaseClient) {
-                setArchiveStatus('Database setup needed before live letters can appear.');
-            }
         });
 
         function setArchiveStatus(message = '') {
@@ -612,7 +610,7 @@
         function resetAndSendAnother() {
             document.getElementById('send-note-form').reset();
             clearSelectedSong();
-            document.getElementById('char-counter').textContent = '0 / 450';
+            document.getElementById('char-counter').textContent = '0 / 12000';
             switchView('send');
         }
 
@@ -702,7 +700,7 @@
         }
 
         function updateCharCount(textarea) {
-            document.getElementById('char-counter').textContent = `${textarea.value.length} / 450`;
+            document.getElementById('char-counter').textContent = `${textarea.value.length} / 12000`;
         }
 
         // ==================== FORM SUBMIT -> /sent CONFIRMATION ====================
@@ -747,7 +745,7 @@
 
                 document.getElementById('send-note-form').reset();
                 clearSelectedSong();
-                document.getElementById('char-counter').textContent = '0 / 450';
+                document.getElementById('char-counter').textContent = '0 / 12000';
                 document.getElementById('sent-recipient-name').textContent = recipient;
                 switchView('sent');
             } catch (error) {
@@ -767,16 +765,19 @@
             clearBtn.classList.toggle('hidden', query.length === 0);
             clearTimeout(archiveSearchTimer);
             archiveNotes = [];
-            renderArchive();
 
             if (!query) {
                 setArchiveStatus('Enter a recipient nickname to find their letters.');
+                renderArchive();
                 return;
             }
             if (query.length < 2) {
                 setArchiveStatus('Type at least 2 characters to search.');
+                renderArchive();
                 return;
             }
+            setArchiveStatus('Searching...');
+            renderArchive();
             archiveSearchTimer = setTimeout(() => searchLetters(query), 280);
         }
 
@@ -821,7 +822,7 @@
 
             if (archiveNotes.length === 0) {
                 grid.innerHTML = '';
-                if (rawQuery.length >= 2 && !document.getElementById('archive-status').textContent.includes('Looking')) {
+                if (rawQuery.length >= 2 && document.getElementById('archive-status').textContent === '') {
                     document.getElementById('empty-searched-name').textContent = rawQuery;
                     emptyState.classList.remove('hidden');
                 } else {
